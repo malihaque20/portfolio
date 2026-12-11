@@ -1,0 +1,20 @@
+:root {
+  --bg: #121214; 
+  --card: #2c2c2e; 
+  --pink: #ff007f; 
+  --purple: #764ba2; 
+  --text: #f2f2f4; 
+  --muted: #a7a7ad;
+}
+body {
+  background: var(--bg); 
+  color: var(--text); 
+  font-family: 'Space Grotesk', sans-serif;
+}
+.display { font-family: 'Bebas Neue', sans-serif; letter-spacing: .04em; }
+.script { font-family: 'Alex Brush', cursive; }
+.glow-pink { background: var(--pink); opacity: .18; filter: blur(120px); }
+.glow-purple { background: var(--purple); opacity: .18; filter: blur(120px); }
+.card { background: var(--card); }
+@keyframes float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+.floating { animation: float 5s ease-in-out infinite; }
