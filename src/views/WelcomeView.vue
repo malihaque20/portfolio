@@ -8,10 +8,10 @@
     <!-- 1. CLEAN TOP NAVIGATION -->
     <header class="relative z-50 flex justify-between items-center text-xs font-bold tracking-widest uppercase border-b border-white/10 pb-4">
       <div class="flex gap-8 text-gray-300 w-full justify-between max-w-4xl mx-auto px-4">
-        <router-link to="/portfolio" class="hover:text-[#ff007f] transition-colors">My Work</router-link>
-        <router-link to="/portfolio" class="hover:text-[#ff007f] transition-colors">Skills</router-link>
-        <router-link to="/portfolio" class="hover:text-[#ff007f] transition-colors">About</router-link>
-        <router-link to="/portfolio" class="hover:text-[#ff007f] transition-colors">Contact</router-link>
+        <router-link to="/main" class="hover:text-[#ff007f] transition-colors">My Work</router-link>
+        <router-link to="/main" class="hover:text-[#ff007f] transition-colors">Skills</router-link>
+        <router-link to="/main" class="hover:text-[#ff007f] transition-colors">About</router-link>
+        <router-link to="/main" class="hover:text-[#ff007f] transition-colors">Contact</router-link>
       </div>
     </header>
 
@@ -74,7 +74,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 const goToAbout = () => {
-  router.push({ path: '/portfolio', hash: '#about' })
+  router.push({ path: '/main', hash: '#about' })
 }
 </script>
 

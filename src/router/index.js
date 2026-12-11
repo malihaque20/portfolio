@@ -12,6 +12,11 @@ const routes = [
     path: '/portfolio',
     name: 'Portfolio',
     component: WelcomeView
+  },
+  {
+    path: '/main',
+    name: 'Main',
+    component: MainView
   }
 ]
 
