@@ -21,7 +21,7 @@
           </p>
           <div class="flex flex-wrap items-center gap-4 mt-6">
             <p class="text-xs md:text-sm font-mono uppercase tracking-widest text-gray-400">International Media and Computing · HTW Berlin · 6th Semester</p>
-            <a href="/docs/cv.pdf" download class="text-xs font-bold uppercase tracking-widest bg-[#ff007f] text-white px-4 py-2 rounded-full hover:bg-[#ff007f]/80 transition-colors">Download CV</a>
+            <a :href="publicAsset('docs/cv.pdf')" download class="text-xs font-bold uppercase tracking-widest bg-[#ff007f] text-white px-4 py-2 rounded-full hover:bg-[#ff007f]/80 transition-colors">Download CV</a>
           </div>
         </div>
       </header>
@@ -191,6 +191,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
+const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`
 const year = new Date().getFullYear()
 const filter = ref('All')
 const activeProject = ref(null)
@@ -220,15 +221,15 @@ const projects = [
     contributions: 'ThesisManager was a group project. My responsibilities included logo design and front-end development for the welcome screen, login, and application form. I also managed the repository and contributed to the project documentation and presentation.',
     stack: 'Vue 3 · Vue Router · Tailwind CSS · PocketBase · OIDC / OAuth2 · Docker · CI/CD (HTW Server)',
     images: [
-      { url: '/images/b5-logo.jpg', caption: 'Official Project Logo & Branding' },
-      { url: '/images/welcome-screen.png', caption: 'Welcome Screen & Landing View' },
-      { url: '/images/login-screen.png', caption: 'Secure Authentication & SSO' },
-      { url: '/images/student-view-before.png', caption: 'Student Dashboard (Initial State)' },
-      { url: '/images/student-view-after.png', caption: 'Student Dashboard (Application Submitted)' },
-      { url: '/images/pdf-ansicht.png', caption: 'Dynamic PDF Generator View' },
-      { url: '/images/sachbearbeiter-view.png', caption: 'Administration / Management Dashboard' }
+      { url: publicAsset('images/b5-logo.jpg'), caption: 'Official Project Logo & Branding' },
+      { url: publicAsset('images/welcome-screen.png'), caption: 'Welcome Screen & Landing View' },
+      { url: publicAsset('images/login-screen.png'), caption: 'Secure Authentication & SSO' },
+      { url: publicAsset('images/student-view-before.png'), caption: 'Student Dashboard (Initial State)' },
+      { url: publicAsset('images/student-view-after.png'), caption: 'Student Dashboard (Application Submitted)' },
+      { url: publicAsset('images/pdf-ansicht.png'), caption: 'Dynamic PDF Generator View' },
+      { url: publicAsset('images/sachbearbeiter-view.png'), caption: 'Administration / Management Dashboard' }
     ],
-    pdfUrl: '/docs/b5-showtime.pdf',
+    pdfUrl: publicAsset('docs/b5-showtime.pdf'),
     pdfTitle: 'Official Presentation & Documentation (PDF)',
     links: [
       { text: 'IMI Showtime Project Page', url: 'https://showtime.f4.htw-berlin.de/ss26/bachelor/b5-digitalisierung-abschlussarbeitsmanagement/' },
@@ -250,14 +251,14 @@ const projects = [
     ],
     contributions: 'I developed the concept and visual storytelling, edited and retouched royalty-free imagery, created symbolic vector graphics such as hands and the Red String motif, and designed the final magazine layout.',
     stack: 'Affinity Photo · Affinity Designer · Affinity Publisher',
-    pdfUrl: '/docs/magazin-chromatic-bodies.pdf',
+    pdfUrl: publicAsset('docs/magazin-chromatic-bodies.pdf'),
     pdfTitle: 'Complete Magazine / Editorial Booklet (PDF)',
     images: [
-      { url: '/images/pixel-original.jpg', caption: 'The unedited picture before using Affinity Photo' },
-      { url: '/images/pixel-final.jpg', caption: 'The final edited picture using Affinity Photo' },
-      { url: '/images/screenshot-vektor-body.png', caption: 'Making of the vector graphic "body", used in the cover' },
-      { url: '/images/screenshot-vektor-hands.png', caption: 'Making of the vector graphic "hands", used in blue' },
-      { url: '/images/screenshot-vektor-red-string.png', caption: 'Making of the vector graphic "red string", used in blue' }
+      { url: publicAsset('images/pixel-original.jpg'), caption: 'The unedited picture before using Affinity Photo' },
+      { url: publicAsset('images/pixel-final.jpg'), caption: 'The final edited picture using Affinity Photo' },
+      { url: publicAsset('images/screenshot-vektor-body.png'), caption: 'Making of the vector graphic "body", used in the cover' },
+      { url: publicAsset('images/screenshot-vektor-hands.png'), caption: 'Making of the vector graphic "hands", used in blue' },
+      { url: publicAsset('images/screenshot-vektor-red-string.png'), caption: 'Making of the vector graphic "red string", used in blue' }
     ],
     links: [
       { text: 'View project on LinkedIn', url: 'https://www.linkedin.com/in/maliha-haque-dev/details/projects/edit/forms/572752251/' }
