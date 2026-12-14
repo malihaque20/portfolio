@@ -79,8 +79,9 @@
         <div class="grid md:grid-cols-2 gap-4">
           <article v-for="project in filteredProjects" :key="project.title" @click="openProject(project)"
             class="bg-white/[0.04] rounded-2xl p-6 border border-white/10 hover:border-[#ff007f]/40 transition-all cursor-pointer group">
-            <div v-if="project.images?.length" class="mb-5 aspect-video overflow-hidden rounded-xl bg-black/50">
-              <img :src="project.images[0].url" :alt="project.images[0].caption"
+            <div v-if="project.previewImage || project.images?.length" class="mb-5 aspect-video overflow-hidden rounded-xl bg-black/50">
+              <img :src="project.previewImage || project.images?.[0]?.url"
+                :alt="project.previewCaption || project.images?.[0]?.caption || project.title"
                 class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
             </div>
             <div class="flex justify-between items-center mb-2">
@@ -255,6 +256,8 @@ const projects = [
     ],
     contributions: 'I developed the concept and visual storytelling, edited and retouched royalty-free imagery, created symbolic vector graphics such as hands and the Red String motif, and designed the final magazine layout.',
     stack: 'Affinity Photo · Affinity Designer · Affinity Publisher',
+    previewImage: publicAsset('images/magazine-cover.png'),
+    previewCaption: 'Chromatic Bodies magazine cover',
     pdfUrl: publicAsset('docs/magazin-chromatic-bodies.pdf'),
     pdfTitle: 'Complete Magazine / Editorial Booklet (PDF)',
     images: [
