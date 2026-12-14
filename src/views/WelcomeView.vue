@@ -1,5 +1,5 @@
 <template>
-  <div class="h-screen w-screen bg-[#121214] text-white overflow-hidden flex flex-col justify-between p-6 md:p-10 relative select-none">
+  <div class="min-h-screen min-h-[100svh] w-full bg-[#121214] text-white overflow-x-hidden flex flex-col justify-between p-6 md:p-10 relative select-none">
     
     <!-- Ambient Background Glows -->
     <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#ff007f]/20 rounded-full blur-[120px] pointer-events-none"></div>

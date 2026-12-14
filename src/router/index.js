@@ -5,12 +5,12 @@ import MainView from '../views/MainView.vue'
 const routes = [
   {
     path: '/',
-    name: 'Welcome',
-    component: WelcomeView
+    name: 'Portfolio',
+    component: MainView
   },
   {
-    path: '/portfolio',
-    name: 'Portfolio',
+    path: '/welcome',
+    name: 'Welcome',
     component: WelcomeView
   },
   {

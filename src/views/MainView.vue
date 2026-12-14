@@ -2,7 +2,7 @@
   <div class="min-h-screen p-4 md:p-8 bg-[#1e1e20] text-gray-100 font-sans relative">
     <div class="max-w-6xl mx-auto space-y-6 pb-16">
       <nav class="flex justify-between items-center text-xs font-bold tracking-widest uppercase border-b border-white/10 pb-4">
-        <router-link to="/" class="text-gray-400 hover:text-white transition-colors">← Back to Welcome</router-link>
+        <router-link to="/welcome" class="text-gray-400 hover:text-white transition-colors">← Back to Welcome</router-link>
         <div class="flex gap-6 text-gray-400">
           <a href="#about" class="hover:text-white transition-colors">Who Am I</a>
           <a href="#skills" class="hover:text-white transition-colors">Skills</a>
@@ -79,6 +79,10 @@
         <div class="grid md:grid-cols-2 gap-4">
           <article v-for="project in filteredProjects" :key="project.title" @click="openProject(project)"
             class="bg-white/[0.04] rounded-2xl p-6 border border-white/10 hover:border-[#ff007f]/40 transition-all cursor-pointer group">
+            <div v-if="project.images?.length" class="mb-5 aspect-video overflow-hidden rounded-xl bg-black/50">
+              <img :src="project.images[0].url" :alt="project.images[0].caption"
+                class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
+            </div>
             <div class="flex justify-between items-center mb-2">
               <p class="text-[11px] font-mono" :class="project.tag === 'Media' ? 'text-[#ff007f]' : 'text-[#a78bda]'">{{ project.tag.toUpperCase() }} · {{ project.year }}</p>
               <span class="text-xs text-gray-500 group-hover:text-[#ff007f] transition-colors">View details</span>
