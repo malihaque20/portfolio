@@ -2,7 +2,7 @@
   <div class="min-h-screen p-4 md:p-8 bg-[#1e1e20] text-gray-100 font-sans relative">
     <div class="max-w-6xl mx-auto space-y-6 pb-16">
       <nav class="flex justify-between items-center text-xs font-bold tracking-widest uppercase border-b border-white/10 pb-4">
-        <router-link to="/welcome" class="text-gray-400 hover:text-white transition-colors">← Back to Welcome</router-link>
+        <router-link to="/" class="text-gray-400 hover:text-white transition-colors">← Back to Welcome</router-link>
         <div class="flex gap-6 text-gray-400">
           <a href="#about" class="hover:text-white transition-colors">Who Am I</a>
           <a href="#skills" class="hover:text-white transition-colors">Skills</a>
