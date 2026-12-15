@@ -21,7 +21,6 @@
           </p>
           <div class="flex flex-wrap items-center gap-4 mt-6">
             <p class="text-xs md:text-sm font-mono uppercase tracking-widest text-gray-400">International Media and Computing · HTW Berlin · 6th Semester</p>
-            <a :href="publicAsset('docs/cv.pdf')" download class="text-xs font-bold uppercase tracking-widest bg-[#ff007f] text-white px-4 py-2 rounded-full hover:bg-[#ff007f]/80 transition-colors">Download CV</a>
           </div>
         </div>
       </header>
@@ -82,7 +81,7 @@
             <div v-if="project.previewImage || project.images?.length" class="mb-5 aspect-video overflow-hidden rounded-xl bg-black/50">
               <img :src="project.previewImage || project.images?.[0]?.url"
                 :alt="project.previewCaption || project.images?.[0]?.caption || project.title"
-                class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
             </div>
             <div class="flex justify-between items-center mb-2">
               <p class="text-[11px] font-mono" :class="project.tag === 'Media' ? 'text-[#ff007f]' : 'text-[#a78bda]'">{{ project.tag.toUpperCase() }} · {{ project.year }}</p>
@@ -287,10 +286,21 @@ const projects = [
     ],
     contributions: 'Buddoo was a group project. I mainly contributed to the design and overall structure, with a primary focus on the homepage and responsibility for the notes section.',
     stack: 'HTML · JavaScript · CSS3 · Flexbox & Grid · Responsive Design · localStorage · JSON',
-    images: [],
+    images: [
+      { url: publicAsset('images/b-home-screen.jpeg'), caption: ' The home page displayed after successful login, providing an overview and access to main features' },
+      { url: publicAsset('images/b-login.jpeg'), caption: ' Login interface where users enter their credentials to access the website.' },
+      { url: publicAsset('images/b-nav-main.jpeg'), caption: 'Main navigation bar that allows access to different sections of the application.' },
+      { url: publicAsset('images/b-nav-small.jpeg'), caption: 'Responsive Navigation Bar (small screen)' },
+      { url: publicAsset('images/b-notes.jpeg'), caption: 'Notes section for writing and managing notes and ideas, creating and dividing it in categories, use different styles(bold/italic/larger font) and save as external pdf.' },
+      { url: publicAsset('images/b-pomodoro.jpeg'), caption: ' Pomodoro timer interface designed to support time management and focus during study sessions' },
+      { url: publicAsset('images/b-events.jpeg'), caption: 'Events and Calender section where users can add and view upcoming appointments or assignments.' }
+    ],
     pdfUrl: '',
     pdfTitle: '',
-    links: []
+    links: [
+      { text: 'Full Project Documentation', url: publicAsset('docs/buddoo-project-doc.pdf')},
+      { text: 'Github Repositry', url: 'https://github.com/Sophy408/BuddooWebApplication'}
+    ]
   }
 ]
 
