@@ -1,147 +1,271 @@
 <template>
-  <div class="min-h-screen p-4 md:p-8 bg-[#1e1e20] text-gray-100 font-sans relative">
-    <div class="max-w-6xl mx-auto space-y-6 pb-16">
-      <nav class="flex justify-between items-center text-xs font-bold tracking-widest uppercase border-b border-white/10 pb-4">
-        <router-link to="/" class="text-gray-400 hover:text-white transition-colors">← Back to Welcome</router-link>
-        <div class="flex gap-6 text-gray-400">
-          <a href="#about" class="hover:text-white transition-colors">Who Am I</a>
-          <a href="#skills" class="hover:text-white transition-colors">Skills</a>
-          <a href="#projects" class="hover:text-white transition-colors">Projects</a>
-          <a href="#experience" class="hover:text-white transition-colors">Experience</a>
-          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+  <div class="grain relative min-h-screen bg-[#121214] text-gray-100">
+    <!-- NAV -->
+    <nav
+      class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#121214]/80 backdrop-blur-md"
+      aria-label="Sections"
+    >
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 text-[10px] font-bold uppercase tracking-wider md:px-8 md:text-xs md:tracking-widest">
+        <router-link to="/" class="text-gray-400 transition-colors hover:text-white" aria-label="Back to Welcome">
+          <span aria-hidden="true">←</span><span class="hidden sm:inline"> Welcome</span>
+        </router-link>
+        <div class="flex gap-3 sm:gap-6">
+          <a
+            v-for="s in sections" :key="s.id" :href="`#${s.id}`"
+            class="navlink transition-colors"
+            :class="activeSection === s.id ? 'text-[#ff007f]' : 'text-gray-400 hover:text-white'"
+            :aria-current="activeSection === s.id ? 'true' : undefined"
+          >{{ s.label }}</a>
         </div>
-      </nav>
+      </div>
+    </nav>
 
-      <header class="relative bg-[#2c2c2e] rounded-3xl p-8 md:p-14 overflow-hidden border border-white/10 shadow-2xl flex flex-col justify-between min-h-[400px]">
-        <span class="absolute top-6 left-8 display text-7xl md:text-9xl text-[#ff007f]/30 select-none pointer-events-none">Maliha's</span>
-        <div class="relative z-10 my-auto pt-10">
-          <h1 class="display text-7xl sm:text-9xl md:text-[10rem] tracking-wider uppercase leading-[0.8] text-white">PORTFOLIO</h1>
-          <p class="text-sm md:text-base text-gray-300 font-light mt-4 max-w-xl leading-relaxed">
-            International Media and Computing student focused on front-end development, intuitive UI/UX design, and digital health.
-          </p>
-          <div class="flex flex-wrap items-center gap-4 mt-6">
-            <p class="text-xs md:text-sm font-mono uppercase tracking-widest text-gray-400">International Media and Computing · HTW Berlin · 6th Semester</p>
+    <div class="mx-auto max-w-6xl space-y-6 px-4 pt-20 pb-16 md:px-8 md:pt-24">
+
+      <!-- COVER / HERO -->
+      <header class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#1b1b1e]">
+        <!-- Chromatic Bodies Nod: Rot → Wärme → Blau → Mono -->
+        <div class="flex h-1.5 w-full" aria-hidden="true">
+          <span class="flex-1 bg-[#e5173f]"></span><span class="flex-1 bg-[#ff9d6c]"></span>
+          <span class="flex-1 bg-[#4f7cff]"></span><span class="flex-1 bg-[#f2f2f7]"></span>
+        </div>
+
+        <div class="grid gap-8 p-6 sm:p-8 md:grid-cols-12 md:gap-6 md:p-12">
+          <div class="relative z-10 flex flex-col justify-between md:col-span-7">
+            <div class="reveal-load" style="--d:0ms">
+              <span class="font-mono-ui text-[11px] uppercase tracking-[0.25em] text-gray-400">
+                Portfolio <span class="text-[#ff007f]">/</span> 2026 <span class="text-[#ff007f]">/</span> Berlin
+              </span>
+            </div>
+
+            <div class="my-8 md:my-10">
+              <span class="reveal-load font-script block text-5xl leading-none text-[#ff007f] sm:text-6xl md:text-7xl" style="--d:120ms">
+                hello, I'm
+              </span>
+              <h1 class="font-display mt-1 text-[clamp(6rem,21vw,12.5rem)] leading-[0.8] text-white md:text-[clamp(6rem,12.5vw,11rem)]">
+                <span class="reveal-load block" style="--d:220ms">Maliha</span>
+                <span class="reveal-load block outline-text" style="--d:340ms">Haque</span>
+              </h1>
+            </div>
+
+            <div class="reveal-load" style="--d:480ms">
+              <p class="max-w-md text-sm leading-relaxed text-gray-300 md:text-base">
+                International Media and Computing student focused on front-end development, intuitive UI/UX design, and digital health.
+              </p>
+              <p class="font-mono-ui mt-4 text-[11px] uppercase tracking-widest text-gray-500">
+                IMC · HTW Berlin · 6th Semester
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="#projects" class="pill pill-primary">See my work <span class="pill-dot">↓</span></a>
+                <a href="#contact" class="pill pill-ghost">Get in touch</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portrait im Bogen -->
+          <div class="reveal-load relative md:col-span-5" style="--d:400ms">
+            <div class="arch mx-auto aspect-[3/4] w-full max-w-[22rem] md:max-w-none">
+              <img
+                src="../assets/portrait1.png"
+                alt="Portrait of Maliha Haque"
+                class="absolute inset-x-0 bottom-0 h-[94%] w-full object-contain object-bottom"
+              />
+              <span class="font-mono-ui absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/20 bg-black/40 px-3 py-1 text-[10px] uppercase tracking-widest text-white/80 backdrop-blur">
+                Maliha Haque
+              </span>
+            </div>
           </div>
         </div>
       </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-        <section id="about" class="md:col-span-7 bg-[#2c2c2e] rounded-3xl p-8 border border-white/10 space-y-4">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#ff007f] block">// Introduction</span>
-          <h2 class="display text-3xl text-white uppercase">Who Am I</h2>
-          <p class="text-sm text-gray-300 leading-relaxed">
-            I'm Maliha, an International Media and Computing student at HTW Berlin. I work at the intersection of front-end development and UI/UX design, with a growing interest in digital health — this semester I'm exploring WebXR and Python-based medical data visualization.
-          </p>
-          <p class="text-sm text-gray-300 leading-relaxed">
-            My strongest practical experience comes from major academic projects like <strong class="text-white">ThesisManager</strong>, where I owned core UI/UX and front-end work end-to-end, from concept to a deployed, graded product.
-          </p>
-          <p class="text-sm text-gray-300 leading-relaxed">I value the international environment of my studies and I'm looking for my next opportunity to apply that at a company.</p>
-        </section>
-
-        <section id="skills" class="md:col-span-5 bg-[#2c2c2e] rounded-3xl p-8 border border-white/10 space-y-6">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-[#ff007f] block">// Core Stack</span>
-            <h2 class="display text-3xl text-white uppercase">Tech &amp; Tools</h2>
-            <div class="flex flex-wrap gap-1.5 text-xs mt-3">
-              <span v-for="skill in coreSkills" :key="skill" class="px-2.5 py-1 rounded-full bg-[#ff007f]/20 text-[#ff007f] border border-[#ff007f]/30">{{ skill }}</span>
-            </div>
-          </div>
-          <div class="pt-4 border-t border-white/10">
-            <h3 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3">// Also Familiar With</h3>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <span v-for="skill in familiarSkills" :key="skill" class="px-2.5 py-1 rounded-full bg-white/10 text-white">{{ skill }}</span>
-            </div>
-          </div>
-          <div class="pt-4 grid grid-cols-2 gap-4 text-center border-t border-white/10">
-            <div v-for="stat in stats" :key="stat.label">
-              <p class="display text-3xl text-[#ff007f]">{{ stat.value }}</p>
-              <p class="text-[10px] uppercase tracking-widest text-gray-400 mt-1">{{ stat.label }}</p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section id="projects" class="bg-[#2c2c2e] rounded-3xl p-8 border border-white/10 space-y-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-[#ff007f] block mb-2">// Selected Work</span>
-            <h2 class="display text-3xl text-white uppercase">Projects</h2>
-          </div>
-          <div class="flex gap-2 text-[11px] font-mono">
-            <button v-for="category in ['All', 'Media', 'Code', 'Both']" :key="category" @click="filter = category"
-              class="px-3 py-1.5 rounded-full border transition-colors"
-              :class="filter === category ? 'bg-[#ff007f] text-white border-[#ff007f]' : 'border-white/10 text-gray-300 hover:text-white'">
-              {{ category }}
-            </button>
+      <!-- TICKER -->
+      <div class="relative -mx-4 overflow-hidden py-3 md:-mx-8" aria-hidden="true">
+        <div class="ticker -rotate-1 bg-[#ff007f] py-2.5 text-black">
+          <div class="ticker-track font-display flex w-max whitespace-nowrap text-2xl md:text-3xl">
+            <span v-for="n in 2" :key="n" class="flex">
+              <span v-for="w in tickerWords" :key="w + n" class="px-5">{{ w }} <span class="px-3">✦</span></span>
+            </span>
           </div>
         </div>
-        <div class="grid md:grid-cols-2 gap-4">
-          <article v-for="project in filteredProjects" :key="project.title" @click="openProject(project)"
-            class="bg-white/[0.04] rounded-2xl p-6 border border-white/10 hover:border-[#ff007f]/40 transition-all cursor-pointer group">
-            <div v-if="project.previewImage || project.images?.length" class="mb-5 aspect-video overflow-hidden rounded-xl bg-black/50">
-              <img :src="project.previewImage || project.images?.[0]?.url"
-                :alt="project.previewCaption || project.images?.[0]?.caption || project.title"
-                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+      </div>
+
+      <!-- 01 ABOUT -->
+      <section id="about" class="scroll-mt-24 space-y-10 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
+        <span class="font-mono-ui block text-xs uppercase tracking-widest text-[#ff007f]">// 01 — Who Am I</span>
+
+        <p ref="stmt" class="max-w-5xl text-[clamp(1.75rem,4.4vw,3.6rem)] font-medium leading-[1.12] tracking-[-0.02em]">
+          <span v-for="(w, i) in words" :key="i" ref="wordEls" class="word" :class="w.hl ? 'text-[#ff007f]' : 'text-white'">{{ w.t + ' ' }}</span>
+        </p>
+
+        <div class="grid gap-8 border-t border-white/10 pt-8 md:grid-cols-12">
+          <div class="space-y-4 md:col-span-7">
+            <p class="text-sm leading-relaxed text-gray-300 md:text-base">
+              I'm Maliha, an International Media and Computing student at HTW Berlin. I work at the intersection of front-end development and UI/UX design, with a growing interest in digital health — this semester I'm exploring WebXR and Python-based medical data visualization.
+            </p>
+            <p class="text-sm leading-relaxed text-gray-300 md:text-base">
+              My strongest practical experience comes from major academic projects like <strong class="text-white">ThesisManager</strong>, where I owned core UI/UX and front-end work end-to-end, from concept to a deployed, graded product.
+            </p>
+            <p class="text-sm leading-relaxed text-gray-300 md:text-base">
+              I value the international environment of my studies and I'm looking for my next opportunity to apply that at a company.
+            </p>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-3 md:col-span-5">
+            <div v-for="f in facts" :key="f.k" class="rounded-2xl border border-white/10 bg-white/[0.03] p-4" :class="f.wide ? 'col-span-2' : ''">
+              <dt class="font-mono-ui text-[10px] uppercase tracking-widest text-gray-500">{{ f.k }}</dt>
+              <dd class="mt-1 text-sm text-white">{{ f.v }}</dd>
             </div>
-            <div class="flex justify-between items-center mb-2">
-              <p class="text-[11px] font-mono" :class="project.tag === 'Media' ? 'text-[#ff007f]' : 'text-[#a78bda]'">{{ project.tag.toUpperCase() }} · {{ project.year }}</p>
-              <span class="text-xs text-gray-500 group-hover:text-[#ff007f] transition-colors">View details</span>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 02 SKILLS -->
+      <section id="skills" class="scroll-mt-24 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="font-mono-ui mb-2 block text-xs uppercase tracking-widest text-[#ff007f]">// 02 — Core Stack</span>
+            <h2 class="font-display text-4xl uppercase text-white md:text-5xl">Tech &amp; Tools</h2>
+          </div>
+          <p class="max-w-xs text-sm text-gray-400">From code to layout: what I build with, and what I'm learning right now.</p>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            v-for="g in skillGroups" :key="g.title" v-reveal
+            class="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+            :style="{ borderTopColor: g.color, borderTopWidth: '2px' }"
+          >
+            <h3 class="font-mono-ui mb-4 flex items-center gap-2 text-[11px] uppercase tracking-widest text-gray-300">
+              <span class="h-2 w-2 rounded-full" :style="{ background: g.color }"></span>{{ g.title }}
+            </h3>
+            <ul class="flex flex-wrap gap-1.5 text-xs">
+              <li v-for="s in g.items" :key="s" class="chip rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-white">{{ s }}</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 PROJECTS -->
+      <section id="projects" class="scroll-mt-24 space-y-8 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="font-mono-ui mb-2 block text-xs uppercase tracking-widest text-[#ff007f]">// 03 — Selected Work</span>
+            <h2 class="font-display text-4xl uppercase text-white md:text-5xl">Projects</h2>
+          </div>
+          <div class="font-mono-ui flex flex-wrap gap-2 text-[11px]" role="group" aria-label="Filter projects">
+            <button
+              v-for="c in categories" :key="c.key" type="button" @click="filter = c.key"
+              class="rounded-full border px-3.5 py-2 transition-colors"
+              :class="filter === c.key ? 'border-[#ff007f] bg-[#ff007f] text-white' : 'border-white/10 text-gray-300 hover:text-white'"
+              :aria-pressed="filter === c.key"
+            >{{ c.label }}</button>
+          </div>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-6">
+          <article
+            v-for="(project, i) in filteredProjects" :key="project.title"
+            v-reveal
+            role="button" tabindex="0"
+            :aria-label="`Open project ${project.title}`"
+            class="reveal group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-colors hover:border-[#ff007f]/50 md:col-span-2"
+            :class="i === 0 ? 'md:col-span-6! md:grid md:grid-cols-2' : ''"
+            @click="openProject(project)"
+            @keydown.enter.prevent="openProject(project)"
+            @keydown.space.prevent="openProject(project)"
+          >
+            <div v-if="cover(project)" class="aspect-video overflow-hidden bg-black/50" :class="i === 0 ? 'md:aspect-auto md:min-h-[20rem]' : ''">
+              <img
+                :src="cover(project)" :alt="project.previewCaption || project.title" loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              />
             </div>
-            <h3 class="display text-2xl text-white uppercase mb-2 group-hover:text-[#ff007f] transition-colors">{{ project.title }}</h3>
-            <p class="text-sm text-gray-300 leading-relaxed mb-3">{{ project.desc }}</p>
-            <p class="text-[11px] font-mono text-gray-500">{{ project.stack }}</p>
+            <div class="flex flex-col p-5 md:p-6" :class="i === 0 ? 'md:p-10 md:justify-center' : ''">
+              <div class="mb-3 flex items-center justify-between">
+                <p class="font-mono-ui text-[11px] uppercase" :style="{ color: tagMeta(project.tag).color }">
+                  {{ tagMeta(project.tag).label }} · {{ project.year }}
+                </p>
+                <span class="text-xs text-gray-500 transition-colors group-hover:text-[#ff007f]"><span :class="i === 0 ? '' : 'sr-only'">View details </span>↗</span>
+              </div>
+              <h3
+                class="font-display mb-3 uppercase leading-[0.95] text-white transition-colors group-hover:text-[#ff007f]"
+                :class="i === 0 ? 'text-5xl md:text-7xl' : 'text-3xl md:text-4xl'"
+              >{{ project.title }}</h3>
+              <p class="mb-4 text-sm leading-relaxed text-gray-300">{{ project.desc }}</p>
+              <p class="font-mono-ui mt-auto text-[11px] leading-relaxed text-gray-500">{{ project.stack }}</p>
+            </div>
           </article>
         </div>
       </section>
 
-      <section id="experience" class="bg-[#2c2c2e] rounded-3xl p-8 border border-white/10">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#ff007f] block mb-4">// General Work Experience</span>
-        <div>
-          <div v-for="(job, index) in experience" :key="job.role" class="grid md:grid-cols-12 gap-3 py-5" :class="index !== 0 ? 'border-t border-white/10' : ''">
-            <p class="md:col-span-2 font-mono text-sm text-gray-400">{{ job.period }}</p>
-            <div class="md:col-span-10">
-              <h3 class="font-semibold text-white">{{ job.role }} <span class="text-gray-400 font-normal">— {{ job.org }}</span></h3>
-              <p class="text-sm text-gray-400 mt-1">{{ job.desc }}</p>
+      <!-- 04 EXPERIENCE -->
+      <section id="experience" class="scroll-mt-24 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
+        <span class="font-mono-ui mb-2 block text-xs uppercase tracking-widest text-[#ff007f]">// 04 — Work Experience</span>
+        <h2 class="font-display text-4xl uppercase text-white md:text-5xl">Beyond the screen</h2>
+        <p class="mt-3 max-w-lg text-sm text-gray-400">Customer-facing roles in Berlin: communication, responsibility and calm under pressure.</p>
+        <div class="mt-6">
+          <div
+            v-for="(job, index) in experience" :key="job.role" v-reveal
+            class="reveal grid gap-2 py-6 md:grid-cols-12 md:gap-3" :class="index !== 0 ? 'border-t border-white/10' : 'border-t border-white/10'"
+          >
+            <p class="font-mono-ui text-sm text-gray-400 md:col-span-3">{{ job.period }}</p>
+            <div class="md:col-span-9">
+              <h3 class="text-lg font-semibold text-white">{{ job.role }} <span class="font-normal text-gray-400">— {{ job.org }}</span></h3>
+              <p class="mt-1 text-sm leading-relaxed text-gray-400">{{ job.desc }}</p>
             </div>
           </div>
         </div>
       </section>
 
-      <footer id="contact" class="bg-[#2c2c2e] rounded-3xl p-8 md:p-12 border border-white/10 grid md:grid-cols-2 gap-8">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-[#ff007f] block mb-3">// Get in Touch</span>
-          <h2 class="display text-4xl text-white uppercase mb-4">Let's talk</h2>
-          <p class="text-sm text-gray-300 leading-relaxed max-w-sm mb-6">Open to job offers, internships, freelance collaborations, and interesting conversations about media, design, and medicine.</p>
-          <a href="mailto:malihahaque04@gmail.com" class="text-lg font-semibold text-[#ff007f] hover:underline">malihahaque04@gmail.com</a>
-        </div>
-        <div class="text-sm text-gray-400 space-y-2 md:text-right">
-          <p><a href="https://linkedin.com/in/maliha-haque-dev" target="_blank" rel="noreferrer" class="hover:text-white transition-colors">LinkedIn</a></p>
-          <p>
-            <a href="https://gitlab.rz.htw-berlin.de/s0594623/b5" target="_blank" rel="noreferrer" class="hover:text-white transition-colors">GitLab</a>
+      <!-- 05 CONTACT -->
+      <footer id="contact" class="relative scroll-mt-24 overflow-hidden rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
+        <span class="font-mono-ui mb-3 block text-xs uppercase tracking-widest text-[#ff007f]">// 05 — Get in Touch</span>
+        <h2 class="font-display text-[clamp(4rem,14vw,10rem)] uppercase leading-[0.85] text-white">Let's <span class="outline-text">talk</span></h2>
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-gray-300">
+          Open to job offers, internships, freelance collaborations, and interesting conversations about media, design, and medicine.
+        </p>
+        <a
+          href="mailto:malihahaque04@gmail.com"
+          class="mt-6 inline-block break-all text-xl font-semibold text-[#ff007f] underline-offset-8 hover:underline md:text-3xl"
+        >malihahaque04@gmail.com</a>
+
+        <div class="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-white/10 pt-6 text-sm text-gray-400">
+          <div class="space-y-1">
+            <a href="https://linkedin.com/in/maliha-haque-dev" target="_blank" rel="noreferrer" class="block py-1 transition-colors hover:text-white">LinkedIn ↗</a>
+            <a href="https://gitlab.rz.htw-berlin.de/s0594623/b5" target="_blank" rel="noreferrer" class="block py-1 transition-colors hover:text-white">GitLab ↗</a>
             <span class="block text-[11px] text-gray-500">private university repo — access on request</span>
-          </p>
-          <p class="text-[11px] font-mono pt-4 text-gray-500">© {{ year }} Maliha Haque</p>
+          </div>
+          <p class="font-mono-ui text-[11px] text-gray-500">© {{ year }} Maliha Haque · Berlin</p>
         </div>
       </footer>
     </div>
 
-    <div v-if="activeProject" @click.self="closeProject" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 md:p-6 overflow-y-auto">
-      <div class="bg-[#2c2c2e] border border-white/20 rounded-3xl max-w-3xl w-full p-6 md:p-10 relative shadow-2xl space-y-8 my-auto">
-        <button @click="closeProject" class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-full border border-white/10 w-fit">
-          <span>←</span> Back to projects
-        </button>
+    <!-- PROJECT MODAL -->
+    <div
+      ref="dialog"
+      v-if="activeProject" @click.self="closeProject"
+      class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md md:p-6"
+      role="dialog" aria-modal="true" :aria-label="activeProject.title"
+    >
+      <div class="relative my-auto w-full max-w-3xl space-y-8 rounded-3xl border border-white/20 bg-[#222225] p-6 shadow-2xl md:p-10">
+        <button
+          ref="closeBtn" type="button" @click="closeProject"
+          class="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 transition-colors hover:text-white"
+        ><span aria-hidden="true">←</span> Back to projects</button>
+
         <div>
-          <span class="text-xs font-mono text-[#ff007f] uppercase tracking-widest">{{ activeProject.tag }} · {{ activeProject.year }}</span>
-          <h3 class="display text-4xl md:text-5xl text-white uppercase mt-1">{{ activeProject.title }}</h3>
+          <span class="font-mono-ui text-xs uppercase tracking-widest" :style="{ color: tagMeta(activeProject.tag).color }">{{ tagMeta(activeProject.tag).label }} · {{ activeProject.year }}</span>
+          <h3 class="font-display mt-1 text-5xl uppercase text-white md:text-6xl">{{ activeProject.title }}</h3>
         </div>
+
         <div class="space-y-6">
           <div class="space-y-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Overview &amp; Impact</h4>
-            <p class="text-sm md:text-base text-gray-200 leading-relaxed">{{ activeProject.longDesc }}</p>
+            <p class="text-sm leading-relaxed text-gray-200 md:text-base">{{ activeProject.longDesc }}</p>
           </div>
           <div v-if="activeProject.features?.length" class="space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Key Features &amp; Architecture</h4>
-            <ul class="list-disc list-inside text-sm text-gray-300 space-y-1">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Key Features</h4>
+            <ul class="list-inside list-disc space-y-1 text-sm text-gray-300">
               <li v-for="feature in activeProject.features" :key="feature">{{ feature }}</li>
             </ul>
           </div>
@@ -151,14 +275,14 @@
           </div>
           <div v-if="activeProject.stack" class="space-y-2 pt-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Tech Stack &amp; Tools</h4>
-            <p class="text-xs font-mono text-[#a78bda] bg-white/5 p-4 rounded-xl border border-white/10">{{ activeProject.stack }}</p>
+            <p class="font-mono-ui rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-[#a78bda]">{{ activeProject.stack }}</p>
           </div>
           <div v-if="activeProject.pdfUrl" class="space-y-4 pt-4">
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// {{ activeProject.pdfTitle }}</h4>
-            <div class="w-full h-[550px] bg-black/50 rounded-2xl overflow-hidden border border-white/10 p-2">
-              <object :data="activeProject.pdfUrl" type="application/pdf" class="w-full h-full rounded-xl">
-                <div class="flex flex-col items-center justify-center h-full text-center p-6 text-gray-400">
-                  <p class="text-xs mb-2">Your browser can't display this PDF inline.</p>
+            <div class="h-[550px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/50 p-2">
+              <object :data="activeProject.pdfUrl" type="application/pdf" class="h-full w-full rounded-xl">
+                <div class="flex h-full flex-col items-center justify-center p-6 text-center text-gray-400">
+                  <p class="mb-2 text-xs">Your browser can't display this PDF inline.</p>
                   <a :href="activeProject.pdfUrl" target="_blank" rel="noreferrer" class="text-xs font-bold text-[#ff007f] underline">Download the PDF instead</a>
                 </div>
               </object>
@@ -166,26 +290,27 @@
           </div>
           <div v-if="activeProject.images?.length" class="space-y-6 pt-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Screenshots &amp; Impressions</h4>
-            <div v-for="image in activeProject.images" :key="image.url" class="space-y-2 bg-black/30 p-4 rounded-2xl border border-white/10">
-              <div class="w-full bg-black/50 rounded-xl overflow-hidden flex items-center justify-center p-2">
-                <img :src="image.url" :alt="image.caption" class="rounded-lg max-h-[400px] object-contain w-full shadow-lg" />
+            <figure v-for="image in activeProject.images" :key="image.url || image.caption" class="space-y-2 rounded-2xl border border-white/10 bg-black/30 p-4">
+              <div v-if="image.url" class="flex w-full items-center justify-center overflow-hidden rounded-xl bg-black/50 p-2">
+                <img :src="image.url" :alt="image.caption" loading="lazy" class="max-h-[400px] w-full rounded-lg object-contain shadow-lg" />
               </div>
-              <p class="text-xs text-center font-mono text-[#ff007f] pt-1">{{ image.caption }}</p>
-            </div>
+              <figcaption class="font-mono-ui pt-1 text-center text-xs text-[#ff007f]">{{ image.caption }}</figcaption>
+            </figure>
           </div>
           <div v-if="activeProject.links?.length" class="space-y-2 pt-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Project Links</h4>
             <div class="flex flex-wrap gap-3">
-              <a v-for="link in activeProject.links" :key="link.text" :href="link.url" target="_blank" rel="noreferrer"
-                class="text-xs bg-[#ff007f]/20 text-[#ff007f] border border-[#ff007f]/30 px-3.5 py-2 rounded-xl hover:bg-[#ff007f]/30 transition-colors font-mono">
-                {{ link.text }} ↗
-              </a>
+              <a
+                v-for="link in activeProject.links" :key="link.text" :href="link.url" target="_blank" rel="noreferrer"
+                class="font-mono-ui rounded-xl border border-[#ff007f]/30 bg-[#ff007f]/20 px-3.5 py-2 text-xs text-[#ff007f] transition-colors hover:bg-[#ff007f]/30"
+              >{{ link.text }} ↗</a>
             </div>
           </div>
         </div>
-        <div class="pt-6 border-t border-white/10 flex justify-between items-center">
+
+        <div class="flex items-center justify-between border-t border-white/10 pt-6">
           <span class="text-xs text-gray-500">Maliha Haque Portfolio</span>
-          <button @click="closeProject" class="px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-[#ff007f] hover:bg-[#ff007f]/80 text-white transition-colors">Close</button>
+          <button type="button" @click="closeProject" class="rounded-xl bg-[#ff007f] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#ff007f]/80">Close</button>
         </div>
       </div>
     </div>
@@ -193,20 +318,64 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`
+const route = useRoute()
 const year = new Date().getFullYear()
 const filter = ref('All')
 const activeProject = ref(null)
+const closeBtn = ref(null)
+const dialog = ref(null)
+const activeSection = ref('')
 
-const coreSkills = ['Vue.js', 'Tailwind CSS', 'HTML & CSS', 'Git', 'Affinity Suite', 'Canva', 'Microsoft Office']
-const familiarSkills = ['Java', 'JavaScript', 'SQL', 'Python', 'PocketBase', 'WebXR']
-
-const stats = [
-  { value: '6th', label: 'Semester' },
-  { value: '5+', label: 'Projects' },
+/* ---------- Inhalte ---------- */
+const sections = [
+  { id: 'about', label: 'Who Am I' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Work' },
+  { id: 'contact', label: 'Contact' }
 ]
+
+const tickerWords = ['Front-end', 'UI / UX', 'Digital Health', 'WebXR', 'Editorial Design', 'Vue 3']
+
+const statement = [
+  { t: 'I' }, { t: 'design' }, { t: 'and' }, { t: 'build' }, { t: 'interfaces' }, { t: 'that' }, { t: 'feel' },
+  { t: 'considered:', hl: true }, { t: 'front-end' }, { t: 'code,' }, { t: 'editorial', hl: true }, { t: 'detail', hl: true },
+  { t: 'and' }, { t: 'a' }, { t: 'growing' }, { t: 'eye' }, { t: 'for' }, { t: 'digital', hl: true }, { t: 'health.', hl: true }
+]
+const words = statement
+
+const facts = [
+  { k: 'Based in', v: 'Berlin, Germany' },
+  { k: 'Studying', v: 'IMC · 6th semester' },
+  { k: 'Exploring now', v: 'WebXR & Python-based medical data visualization', wide: true },
+  { k: 'Open to', v: 'Jobs, internships & freelance', wide: true }
+]
+
+const skillGroups = [
+  { title: 'Build', color: '#e5173f', items: ['Vue.js', 'Tailwind CSS', 'HTML & CSS', 'Git'] },
+  { title: 'Design & Office', color: '#ff9d6c', items: ['Affinity Suite', 'Canva', 'Microsoft Office'] },
+  { title: 'Also familiar with', color: '#4f7cff', items: ['Java', 'JavaScript', 'SQL', 'Python', 'PocketBase'] },
+  { title: 'Exploring now', color: '#f2f2f7', items: ['WebXR', 'Medical data viz (Python)'] }
+]
+
+const categories = [
+  { key: 'All', label: 'All' },
+  { key: 'Both', label: 'Code + Design' },
+  { key: 'Code', label: 'Code' },
+  { key: 'Media', label: 'Media' },
+  { key: 'UX', label: 'UX / HCI' }
+]
+const TAGS = {
+  Both: { label: 'Code + Design', color: '#ff007f' },
+  Media: { label: 'Media', color: '#ff007f' },
+  Code: { label: 'Code', color: '#a78bda' },
+  UX: { label: 'UX / HCI', color: '#6f95ff' }
+}
+const tagMeta = (tag) => TAGS[tag] || { label: tag, color: '#ff007f' }
 
 const projects = [
   {
@@ -287,45 +456,48 @@ const projects = [
     contributions: 'Buddoo was a group project. I mainly contributed to the design and overall structure, with a primary focus on the homepage and responsibility for the notes section.',
     stack: 'HTML · JavaScript · CSS3 · Flexbox & Grid · Responsive Design · localStorage · JSON',
     images: [
-      { url: publicAsset('images/b-home-screen.jpeg'), caption: ' The home page displayed after successful login, providing an overview and access to main features' },
-      { url: publicAsset('images/b-login.jpeg'), caption: ' Login interface where users enter their credentials to access the website.' },
-      { url: publicAsset('images/b-nav-main.jpeg'), caption: 'Main navigation bar that allows access to different sections of the application.' },
-      { url: publicAsset('images/b-nav-small.jpeg'), caption: 'Responsive Navigation Bar (small screen)' },
-      { url: publicAsset('images/b-notes.jpeg'), caption: 'Notes section for writing and managing notes and ideas, creating and dividing it in categories, use different styles(bold/italic/larger font) and save as external pdf.' },
-      { url: publicAsset('images/b-pomodoro.jpeg'), caption: ' Pomodoro timer interface designed to support time management and focus during study sessions' },
-      { url: publicAsset('images/b-events.jpeg'), caption: 'Events and Calender section where users can add and view upcoming appointments or assignments.' }
+      { url: publicAsset('images/b-home-screen.jpeg'), caption: 'Home page after login: overview and access to the main features' },
+      { url: publicAsset('images/b-login.jpeg'), caption: 'Login interface where users enter their credentials' },
+      { url: publicAsset('images/b-nav-main.jpeg'), caption: 'Main navigation bar for moving between sections' },
+      { url: publicAsset('images/b-nav-small.jpeg'), caption: 'Responsive navigation bar (small screen)' },
+      { url: publicAsset('images/b-notes.jpeg'), caption: 'Notes section: categories, text styles (bold / italic / larger font) and PDF export' },
+      { url: publicAsset('images/b-pomodoro.jpeg'), caption: 'Pomodoro timer to support time management and focus during study sessions' },
+      { url: publicAsset('images/b-events.jpeg'), caption: 'Events and calendar section for appointments and assignments' }
     ],
     pdfUrl: '',
     pdfTitle: '',
     links: [
-      { text: 'Full Project Documentation', url: publicAsset('docs/buddoo-project-doc.pdf')},
-      { text: 'Github Repositry', url: 'https://github.com/Sophy408/BuddooWebApplication'}
+      { text: 'Full Project Documentation', url: publicAsset('docs/buddoo-project-doc.pdf') },
+      { text: 'GitHub Repository', url: 'https://github.com/Sophy408/BuddooWebApplication' }
     ]
+  },
+  {
+    title: 'UX & HAX Evaluation: 115-KI-Chatbot Berlin',
+    tag: 'UX',
+    year: '2026',
+    desc: 'Evaluation of Berlin’s public service AI chatbot against the 18 Microsoft HAX guidelines, paired with concrete UX redesign sketches.',
+    longDesc: 'Conducted as a group project in Human-AI Interaction at HTW Berlin, this evaluation examines the 115-KI-Chatbot across all 18 Microsoft HAX guidelines and interaction phases. The goal was to assess reliability, transparency, error handling, and civic usability in a public-sector context and propose practical interface and prompt-level improvements.',
+    features: [
+      'Systematic audit across all 18 Microsoft HAX guidelines (Initially, During Interaction, When Wrong, Over Time) with ratings and concrete test dialogues.',
+      'Identification of reactive vs. proactive behavior: strong session context retention and data minimization, but hidden entry points and unclear upfront capabilities.',
+      'Redesign sketches for entry visibility, topic tiles, progressive disclosure, disambiguation quick-replies, and clearer scope/version transparency.',
+      'Cross-group comparison and synthesis of recurring UX patterns across public administration chatbots.'
+    ],
+    contributions: 'Group project at HTW Berlin. I analyzed guidelines G1 (Make clear what the system can do), G7 (Support efficient invocation), and G12 (Remember recent interactions) with test cases, rationales, and HAX pattern proposals, and contributed to the presentation and overall synthesis.',
+    stack: 'Microsoft HAX Guidelines · UX Evaluation · Interaction Design · Wireframe / UI Sketches',
+    images: [
+      // These captions are retained, but their corresponding source images are not present in public/images.
+      { url: null, caption: 'Core Diagnosis: Reactive vs. Proactive Behavior' },
+      { url: null, caption: 'Entry Point & Capability Clarity (G1 & G7)' },
+      { url: null, caption: 'Session Context Retention Example (G12)' },
+      { url: null, caption: 'Proposed Solution: Start Widget & Topic Tiles' },
+      { url: null, caption: 'Proposed Solution: Disambiguation & Progressive Disclosure' }
+    ],
+    pdfUrl: publicAsset('docs/115-berlin-b-presentation.pdf'),
+    pdfTitle: 'Presentation Summary (PDF)',
+    links: []
   }
 ]
-
-const filteredProjects = computed(() =>
-  filter.value === 'All' ? projects : projects.filter(project => project.tag === filter.value)
-)
-
-function openProject(project) {
-  activeProject.value = project
-}
-
-function closeProject() {
-  activeProject.value = null
-}
-
-function onKeydown(event) {
-  if (event.key === 'Escape') closeProject()
-}
-
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onUnmounted(() => window.removeEventListener('keydown', onKeydown))
-
-watch(activeProject, (project) => {
-  document.body.style.overflow = project ? 'hidden' : ''
-})
 
 const experience = [
   {
@@ -345,13 +517,156 @@ const experience = [
     role: 'Retail Assistant',
     org: 'Smil GmbH, Berlin',
     desc: 'Customer advice and checkout; ran the store independently during shifts.'
-  },
+  }
 ]
+
+/* ---------- Projekte ---------- */
+const filteredProjects = computed(() =>
+  filter.value === 'All' ? projects : projects.filter((p) => p.tag === filter.value)
+)
+const cover = (p) => p.previewImage || p.images?.[0]?.url
+
+let lastFocus = null
+function openProject(project) {
+  lastFocus = document.activeElement
+  activeProject.value = project
+  nextTick(() => closeBtn.value?.focus())
+}
+function closeProject() {
+  activeProject.value = null
+  nextTick(() => lastFocus?.focus?.())
+}
+
+/* ---------- Scroll-Effekte ---------- */
+const stmt = ref(null)
+const wordEls = ref([])
+let ticking = false
+const reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function updateStatement() {
+  ticking = false
+  const el = stmt.value
+  if (!el || !wordEls.value.length) return
+  const r = el.getBoundingClientRect()
+  const vh = window.innerHeight
+  const p = reduceMotion ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.55 + r.height)))
+  const n = wordEls.value.length
+  wordEls.value.forEach((s, i) => {
+    const a = i / n - 0.12, b = i / n + 0.04
+    const t = Math.min(1, Math.max(0, (p - a) / (b - a)))
+    s.style.opacity = (0.16 + 0.84 * t).toFixed(3)
+  })
+}
+function onScroll() {
+  if (!ticking) { ticking = true; requestAnimationFrame(updateStatement) }
+}
+
+// v-reveal: Karten/Zeilen blenden beim Scrollen ein
+let revealIO = null
+const vReveal = {
+  mounted(el) { revealIO?.observe(el) }
+}
+
+let sectionIO = null
+function onKeydown(e) {
+  if (e.key === 'Escape' && activeProject.value) {
+    closeProject()
+    return
+  }
+  if (e.key !== 'Tab' || !activeProject.value) return
+
+  const focusable = dialog.value?.querySelectorAll('a[href], button:not([disabled])')
+  if (!focusable?.length) return
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault()
+    last.focus()
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault()
+    first.focus()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+  updateStatement()
+  if (route.hash) {
+    const target = document.getElementById(route.hash.slice(1))
+    if (target) {
+      const behavior = reduceMotion ? 'auto' : 'smooth'
+      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - 72, behavior })
+    }
+  }
+
+  revealIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target) } })
+  }, { threshold: 0.12 })
+  document.querySelectorAll('.reveal').forEach((el) => revealIO.observe(el))
+
+  sectionIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) activeSection.value = e.target.id })
+  }, { rootMargin: '-45% 0px -50% 0px' })
+  sections.forEach((s) => { const el = document.getElementById(s.id); if (el) sectionIO.observe(el) })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
+  revealIO?.disconnect()
+  sectionIO?.disconnect()
+  document.body.style.overflow = ''
+})
+
+watch(activeProject, (project) => {
+  document.body.style.overflow = project ? 'hidden' : ''
+})
 </script>
 
 <style scoped>
-.display {
-  font-family: 'Bebas Neue', sans-serif;
-  letter-spacing: 0.04em;
+.outline-text { color: transparent; -webkit-text-stroke: 1.5px #fff; }
+
+/* Bogen-Portrait: Rot → Blau Verlauf als Hommage an "Chromatic Bodies" */
+.arch {
+  position: relative; overflow: hidden; border-radius: 999px 999px 24px 24px;
+  background: linear-gradient(165deg, #e5173f 0%, #7b1f6e 48%, #1d2a6b 100%);
+  border: 1px solid rgba(255, 255, 255, .15);
+}
+
+/* Load-Choreografie */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.reveal-load { animation: rise .9s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--d, 0ms); }
+
+/* Scroll-Reveal */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1), border-color .25s; }
+.reveal.in { opacity: 1; transform: none; }
+
+.word { opacity: .16; }
+
+/* Ticker */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.ticker-track { animation: marquee 28s linear infinite; }
+
+/* Buttons */
+.pill { display: inline-flex; align-items: center; gap: .75rem; border-radius: 999px; padding: .8rem 1.4rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transition: transform .25s, background .25s, border-color .25s; }
+.pill:hover { transform: translateY(-2px); }
+.pill-primary { background: #ff007f; color: #fff; }
+.pill-primary:hover { background: #ff2a96; }
+.pill-dot { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: #fff; color: #ff007f; }
+.pill-ghost { border: 1px solid rgba(255, 255, 255, .25); color: #fff; }
+.pill-ghost:hover { border-color: #ff007f; }
+
+.chip { transition: background .2s, border-color .2s; }
+.chip:hover { background: rgba(255, 0, 127, .2); border-color: rgba(255, 0, 127, .5); }
+
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid #ff007f; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .ticker-track { animation: none; }
 }
 </style>

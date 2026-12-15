@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --bg: #121214; 
   --card: #2c2c2e; 
@@ -9,10 +11,7 @@
 body {
   background: var(--bg); 
   color: var(--text); 
-  font-family: 'Space Grotesk', sans-serif;
 }
-.display { font-family: 'Bebas Neue', sans-serif; letter-spacing: .04em; }
-.script { font-family: 'Alex Brush', cursive; }
 .glow-pink { background: var(--pink); opacity: .18; filter: blur(120px); }
 .glow-purple { background: var(--purple); opacity: .18; filter: blur(120px); }
 .card { background: var(--card); }
