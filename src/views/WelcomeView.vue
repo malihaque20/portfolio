@@ -1,137 +1,92 @@
 <template>
-  <div
-    class="grain relative flex min-h-screen min-h-[100svh] w-full flex-col overflow-hidden bg-[#121214] px-5 pt-5 pb-5 text-white md:px-10 md:pt-8 md:pb-7"
-    @mousemove="onMove"
-    @mouseleave="reset"
-  >
-    <!-- Hairline-Raster: Magazin-Layout statt Glow-Orbs -->
-    <div class="pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
-      <div class="absolute inset-y-0 left-1/4 w-px bg-white/[0.05]"></div>
-      <div class="absolute inset-y-0 left-1/2 w-px bg-white/[0.05]"></div>
-      <div class="absolute inset-y-0 left-3/4 w-px bg-white/[0.05]"></div>
-    </div>
-
-    <!-- NAV -->
-    <header class="rise relative z-50 flex items-center justify-between border-b border-white/10 pb-4" style="--d:0ms">
-      <span class="font-mono-ui hidden whitespace-nowrap text-[11px] uppercase tracking-[0.25em] text-gray-400 sm:block">
-        M.H <span class="text-[#ff007f]">/</span> Issue 06
-      </span>
-      <nav aria-label="Main" class="flex w-full justify-between whitespace-nowrap sm:w-auto sm:justify-start gap-5 text-[11px] font-bold uppercase tracking-widest text-gray-300 md:gap-9 md:text-xs">
-        <router-link v-for="l in links" :key="l.hash" :to="{ path: '/main', hash: l.hash }" class="nav-link">
-          {{ l.label }}
-        </router-link>
+  <div class="flex min-h-screen min-h-[100svh] flex-col bg-[#f7f6f3] px-5 py-5 text-[#242824] sm:px-8 md:px-12 md:py-7">
+    <header class="mx-auto flex w-full max-w-6xl items-center justify-between border-b border-[#242824]/15 pb-4">
+      <router-link to="/" class="font-mono-ui text-xs font-semibold tracking-[0.18em] text-[#242824]" aria-label="Maliha Haque home">
+        M.H.
+      </router-link>
+      <nav aria-label="Main" class="flex gap-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555a54] sm:gap-7 sm:text-xs">
+        <router-link v-for="l in links" :key="l.hash" :to="{ path: '/main', hash: l.hash }" class="nav-link">{{ l.label }}</router-link>
       </nav>
     </header>
 
-    <!-- STAGE -->
-    <main class="relative z-10 flex flex-1 flex-col items-center">
-      <!-- Script + Titel: ganz hinten, Portrait steht davor -->
-      <div class="relative z-10 mt-[7svh] w-full text-center md:mt-[5svh]" :style="{ transform: `translate3d(${-mx * 14}px, ${-my * 6}px, 0)` }">
-        <span
-          class="rise font-script block text-[2.6rem] leading-none text-[#ff007f] sm:text-6xl md:text-7xl"
-          style="--d:150ms; text-shadow: 0 0 28px rgba(255,0,127,.35)"
-        >Welcome to Maliha's</span>
-        <h1
-          class="rise font-display -mt-1 select-none whitespace-nowrap text-[23vw] leading-[0.82] text-white md:-mt-3 md:text-[21vw]"
-          style="--d:300ms"
-        >PORTFOLIO</h1>
-      </div>
+    <main class="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 py-12 md:grid-cols-[1.05fr_.95fr] md:gap-16 md:py-10">
+      <section>
+        <p class="font-mono-ui text-[11px] font-medium uppercase tracking-[0.16em] text-[#73776f]">
+          International Media &amp; Computing · Berlin
+        </p>
+        <h1 class="mt-5 text-[clamp(3.5rem,10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.075em]">
+          Maliha<br /><span class="text-[#a34c5b]">Haque</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-[#4c514b] sm:text-xl">
+          Pretty interfaces. Serious health tech.
+        </p>
+        <p class="mt-3 max-w-lg text-sm leading-7 text-[#666b64] sm:text-base">
+          I work across front-end development and UI/UX design, with a growing interest in digital health and medical informatics.
+        </p>
 
-      <!-- Portrait (klickbar, folgt dem Cursor leicht) -->
+        <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 font-mono-ui text-[11px] font-medium uppercase tracking-[0.12em] text-[#555a54] sm:text-xs">
+          <li><span class="mr-2 text-[#a34c5b]">01</span>Code</li>
+          <li><span class="mr-2 text-[#a34c5b]">02</span>Design</li>
+          <li><span class="mr-2 text-[#a34c5b]">03</span>E-Health</li>
+        </ul>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <button type="button" class="button button-primary" @click="goTo('#projects')">Explore my work <span aria-hidden="true">↗</span></button>
+          <button type="button" class="button button-secondary" @click="goTo('#about')">About me</button>
+        </div>
+      </section>
+
       <button
         type="button"
-        class="rise group absolute inset-x-0 bottom-0 z-30 flex cursor-pointer justify-center"
-        style="--d:550ms"
+        class="portrait-button mx-auto block w-full max-w-[25rem] rounded-t-[12rem] rounded-b-2xl bg-[#e8e4de] p-3"
         aria-label="Open About me"
         @click="goTo('#about')"
       >
-        <span class="block" :style="{ transform: `translate3d(${mx * 18}px, ${my * 8}px, 0)`, transition: 'transform .35s cubic-bezier(.22,1,.36,1)' }">
-          <img
-            src="../assets/portrait1.png"
-            alt="Portrait of Maliha Haque"
-            class="mx-auto h-[62svh] w-auto max-w-[92vw] object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,.7)] transition-[filter,transform] duration-500 group-hover:scale-[1.03] md:h-[66svh]"
-          />
-        </span>
+        <img
+          src="../assets/portrait1.png"
+          alt="Portrait of Maliha Haque"
+          class="mx-auto h-[50svh] max-h-[38rem] min-h-[20rem] w-full object-contain object-bottom"
+        />
       </button>
-
-      <!-- Linke Spalte: Positionierung in einem Satz -->
-      <p class="rise absolute bottom-[34svh] left-0 z-40 hidden max-w-[15rem] text-sm font-light leading-relaxed text-gray-300 md:block" style="--d:750ms">
-        Front-end, UI/UX and a growing obsession with <span class="text-white">digital health</span>.
-      </p>
-
-      <!-- Rechte Spalte: Rollen -->
-      <ul class="rise font-mono-ui absolute bottom-[34svh] right-0 z-40 hidden text-right text-[11px] uppercase tracking-[0.2em] text-gray-400 md:block" style="--d:850ms">
-        <li>Front-end Development</li>
-        <li class="text-white">UI / UX Design</li>
-        <li>Digital Health</li>
-        <li>WebXR <span class="text-[#ff007f]">· exploring</span></li>
-      </ul>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="rise relative z-50 grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-end gap-4 border-t border-white/10 pt-4 text-[11px]" style="--d:950ms">
-      <div class="font-mono-ui uppercase tracking-wider text-gray-400 hidden sm:block">
-        <span class="block">Berlin, Germany</span>
-        <span class="block">HTW Berlin // 6th Semester</span>
-      </div>
-
-      <button
-        type="button"
-        class="enter group inline-flex w-fit items-center gap-3 whitespace-nowrap rounded-full bg-[#ff007f] px-5 py-3 text-xs font-bold uppercase tracking-widest text-white"
-        @click="goTo('#about')"
-      >
-        Enter portfolio
-        <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-[#ff007f] transition-transform duration-300 group-hover:rotate-45">↗</span>
-      </button>
-
-      <div class="font-mono-ui flex justify-end gap-4 font-bold text-white">
-        <a href="https://linkedin.com/in/maliha-haque-dev" target="_blank" rel="noreferrer" class="nav-link py-2">LinkedIn</a>
-        <a href="mailto:malihahaque04@gmail.com" class="nav-link py-2">Mail</a>
+    <footer class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-[#242824]/15 pt-4 text-xs text-[#73776f]">
+      <p>Berlin, Germany <span class="mx-2 text-[#a34c5b]">·</span> HTW Berlin · 6th semester</p>
+      <div class="flex gap-5 font-medium text-[#4c514b]">
+        <a href="https://linkedin.com/in/maliha-haque-dev" target="_blank" rel="noreferrer" class="footer-link">LinkedIn</a>
+        <a href="mailto:malihahaque04@gmail.com" class="footer-link">Email</a>
       </div>
     </footer>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
 const links = [
-  { label: 'Who Am I', hash: '#about' },
+  { label: 'About', hash: '#about' },
   { label: 'Skills', hash: '#skills' },
   { label: 'Projects', hash: '#projects' },
   { label: 'Contact', hash: '#contact' }
 ]
 
-// Cursor-Parallax (−1…1), nur bei Maus
-const mx = ref(0)
-const my = ref(0)
-function onMove(e) {
-  mx.value = (e.clientX / window.innerWidth - 0.5) * 2
-  my.value = (e.clientY / window.innerHeight - 0.5) * 2
-}
-function reset() { mx.value = 0; my.value = 0 }
-
 const goTo = (hash) => router.push({ path: '/main', hash })
 </script>
 
 <style scoped>
-@keyframes rise {
-  from { opacity: 0; transform: translateY(26px); filter: blur(8px); }
-  to   { opacity: 1; transform: none; filter: blur(0); }
+.nav-link, .footer-link { transition: color .2s ease; }
+.nav-link:hover, .footer-link:hover { color: #a34c5b; }
+.portrait-button { transition: background-color .25s ease, transform .25s ease; }
+.portrait-button:hover { background-color: #e2ddd6; transform: translateY(-2px); }
+.button {
+  display: inline-flex; align-items: center; gap: .75rem; border-radius: 999px;
+  padding: .8rem 1.15rem; font-size: .75rem; font-weight: 700;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
-.rise { animation: rise .9s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--d, 0ms); }
-
-.nav-link { position: relative; transition: color .2s; }
-.nav-link::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: #ff007f;
-  transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.22, 1, .36, 1);
-}
-.nav-link:hover { color: #ff007f; }
-.nav-link:hover::after { transform: scaleX(1); }
-
-.enter { transition: transform .25s, box-shadow .25s; box-shadow: 0 6px 24px rgba(255, 0, 127, .25); }
-.enter:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255, 0, 127, .4); }
-button:focus-visible, a:focus-visible { outline: 2px solid #ff007f; outline-offset: 4px; border-radius: 6px; }
+.button-primary { background: #a34c5b; color: white; }
+.button-primary:hover { background: #873d4a; }
+.button-secondary { border: 1px solid rgba(36, 40, 36, .22); color: #30352f; }
+.button-secondary:hover { border-color: #a34c5b; color: #873d4a; }
+button:focus-visible, a:focus-visible { outline: 2px solid #a34c5b; outline-offset: 4px; }
 </style>
