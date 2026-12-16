@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #121214; 
-  --card: #2c2c2e; 
-  --pink: #ff007f; 
-  --purple: #764ba2; 
-  --text: #f2f2f4; 
-  --muted: #a7a7ad;
+  --bg: #151313;
+  --card: #211b1d;
+  --pink: #c05278;
+  --purple: #8d4a65;
+  --text: #f5efe9;
+  --muted: #c4b8b2;
 }
 body {
-  background: var(--bg); 
+  background: var(--bg);
   color: var(--text); 
 }
 .glow-pink { background: var(--pink); opacity: .18; filter: blur(120px); }

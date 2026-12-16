@@ -1,19 +1,19 @@
 <template>
-  <div class="grain relative min-h-screen bg-[#121214] text-gray-100">
+  <div class="grain main-page relative min-h-screen bg-[#151313] text-[#f5efe9]">
     <!-- NAV -->
     <nav
-      class="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#121214]/80 backdrop-blur-md"
+      class="fixed inset-x-0 top-0 z-40 border-b border-black/10 bg-[#f7f4ef] text-black shadow-[0_2px_16px_rgba(0,0,0,.12)]"
       aria-label="Sections"
     >
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 text-[10px] font-bold uppercase tracking-wider md:px-8 md:text-xs md:tracking-widest">
-        <router-link to="/" class="text-gray-400 transition-colors hover:text-white" aria-label="Back to Welcome">
+        <router-link to="/" class="welcome-back text-gray-700 transition-colors hover:text-[#a83250]" aria-label="Back to Welcome">
           <span aria-hidden="true">←</span><span class="hidden sm:inline"> Welcome</span>
         </router-link>
-        <div class="flex gap-3 sm:gap-6">
+        <div class="main-nav-links flex min-w-0 gap-4 overflow-x-auto sm:gap-6 md:gap-8">
           <a
             v-for="s in sections" :key="s.id" :href="`#${s.id}`"
-            class="navlink transition-colors"
-            :class="activeSection === s.id ? 'text-[#ff007f]' : 'text-gray-400 hover:text-white'"
+            class="navlink shrink-0 py-1 transition-colors"
+            :class="activeSection === s.id ? 'text-[#a83250]' : 'text-black/75 hover:text-[#a83250]'"
             :aria-current="activeSection === s.id ? 'true' : undefined"
           >{{ s.label }}</a>
         </div>
@@ -23,7 +23,7 @@
     <div class="mx-auto max-w-6xl space-y-6 px-4 pt-20 pb-16 md:px-8 md:pt-24">
 
       <!-- COVER / HERO -->
-      <header class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#1b1b1e]">
+      <header v-if="route.hash !== '#about'" class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#1b1b1e]">
         <!-- Chromatic Bodies Nod: Rot → Wärme → Blau → Mono -->
         <div class="flex h-1.5 w-full" aria-hidden="true">
           <span class="flex-1 bg-[#e5173f]"></span><span class="flex-1 bg-[#ff9d6c]"></span>
@@ -79,7 +79,7 @@
       </header>
 
       <!-- TICKER -->
-      <div class="relative -mx-4 overflow-hidden py-3 md:-mx-8" aria-hidden="true">
+      <div v-if="route.hash !== '#about'" class="relative -mx-4 overflow-hidden py-3 md:-mx-8" aria-hidden="true">
         <div class="ticker -rotate-1 bg-[#ff007f] py-2.5 text-black">
           <div class="ticker-track font-display flex w-max whitespace-nowrap text-2xl md:text-3xl">
             <span v-for="n in 2" :key="n" class="flex">
@@ -91,6 +91,35 @@
 
       <!-- 01 ABOUT -->
       <section id="about" class="scroll-mt-24 space-y-10 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
+        <span class="who-star who-star-left" aria-hidden="true">★</span>
+        <span class="who-star who-star-right" aria-hidden="true">★</span>
+        <span class="about-kicker font-mono-ui block text-center text-xs uppercase tracking-[0.24em] text-[#e2a2b9]">// 01 — Who Am I</span>
+
+        <div class="notebook-layout mx-auto grid max-w-5xl md:grid-cols-2">
+          <div class="notebook-cover relative flex min-h-[26rem] flex-col overflow-hidden px-5 pt-5 sm:min-h-[34rem] sm:px-8 sm:pt-7 md:min-h-[34rem]">
+            <p class="relative z-10 font-serif text-[clamp(3.2rem,10vw,6.8rem)] leading-[.85] tracking-[.04em] text-[#a83250]">MALIHA</p>
+            <img
+              :src="portraitImage"
+              alt="Portrait of Maliha Haque"
+              class="notebook-portrait absolute inset-x-0 bottom-0 mx-auto h-[76%] w-full object-contain object-bottom"
+            />
+            <span class="font-mono-ui absolute bottom-3 left-4 z-10 text-[9px] uppercase tracking-[.2em] text-[#4c222d] sm:left-7">Berlin · 2026</span>
+          </div>
+          <div class="notebook-spiral" aria-hidden="true"></div>
+          <div class="notebook-copy relative z-10 flex min-h-[26rem] flex-col justify-center border-[5px] border-black bg-[#a83250] px-7 py-9 text-[#fff8f1] sm:min-h-[34rem] sm:px-10 sm:py-12 md:pl-14 md:pr-10">
+            <p class="font-serif text-base font-semibold leading-[1.55] sm:text-lg">
+              I'm Maliha, an International Media and Computing student at HTW Berlin. I'm passionate about the intersection of tech, design and digital health — and turning thoughtful ideas into useful digital experiences.
+            </p>
+            <p class="mt-7 font-serif text-sm font-bold italic leading-relaxed sm:text-base">
+              I combine technical thinking with creative problem-solving, exploring front-end development, UI/UX and emerging technologies.
+            </p>
+            <div class="mt-8 space-y-3 border-t border-white/30 pt-5 text-right font-serif text-sm font-bold italic sm:text-base">
+              <p><span class="not-italic">Based in:</span> Berlin, Germany</p>
+              <p><span class="not-italic">Seeking:</span> Internship from April 2027</p>
+            </div>
+          </div>
+        </div>
+
         <span class="font-mono-ui block text-xs uppercase tracking-widest text-[#ff007f]">// 01 — Who Am I</span>
 
         <p ref="stmt" class="max-w-5xl text-[clamp(1.75rem,4.4vw,3.6rem)] font-medium leading-[1.12] tracking-[-0.02em]">
@@ -120,7 +149,7 @@
       </section>
 
       <!-- 02 SKILLS -->
-      <section id="skills" class="scroll-mt-24 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
+      <section id="skills" class="editorial-panel scroll-mt-24 rounded-3xl p-6 sm:p-8 md:p-12">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span class="font-mono-ui mb-2 block text-xs uppercase tracking-widest text-[#ff007f]">// 02 — Core Stack</span>
@@ -146,7 +175,7 @@
       </section>
 
       <!-- 03 PROJECTS -->
-      <section id="projects" class="scroll-mt-24 space-y-8 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
+      <section id="projects" class="editorial-panel scroll-mt-24 space-y-8 rounded-3xl p-6 sm:p-8 md:p-12">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
             <span class="font-mono-ui mb-2 block text-xs uppercase tracking-widest text-[#ff007f]">// 03 — Selected Work</span>
@@ -199,7 +228,7 @@
       </section>
 
       <!-- 04 EXPERIENCE -->
-      <section id="experience" class="scroll-mt-24 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
+      <section id="experience" class="editorial-panel scroll-mt-24 rounded-3xl p-6 sm:p-8 md:p-12">
         <span class="font-mono-ui mb-2 block text-xs uppercase tracking-widest text-[#ff007f]">// 04 — Work Experience</span>
         <h2 class="font-display text-4xl uppercase text-white md:text-5xl">Beyond the screen</h2>
         <p class="mt-3 max-w-lg text-sm text-gray-400">Customer-facing roles in Berlin: communication, responsibility and calm under pressure.</p>
@@ -217,9 +246,23 @@
         </div>
       </section>
 
-      <!-- 05 CONTACT -->
-      <footer id="contact" class="relative scroll-mt-24 overflow-hidden rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
-        <span class="font-mono-ui mb-3 block text-xs uppercase tracking-widest text-[#ff007f]">// 05 — Get in Touch</span>
+      <!-- 05 OFF-DUTY -->
+      <section id="outside-work" class="editorial-panel scroll-mt-24 rounded-3xl p-6 sm:p-8 md:p-12">
+        <span class="font-mono-ui mb-2 block text-xs uppercase tracking-widest text-[#d66a88]">// 05 — Off-Duty</span>
+        <div class="grid gap-7 md:grid-cols-[.8fr_1.2fr] md:items-end">
+          <h2 class="font-display text-5xl uppercase leading-[.9] text-white md:text-7xl">Curiosity<br /><span class="outline-text">unbound</span></h2>
+          <p class="max-w-xl text-sm leading-relaxed text-gray-300 md:justify-self-end md:text-base">
+            Beyond the everyday interface: editorial worlds, emerging tech and the ways digital health can make a difference. A little space for ideas that keep me curious.
+          </p>
+        </div>
+        <div class="mt-7 flex flex-wrap gap-2">
+          <span v-for="interest in offDutyInterests" :key="interest" class="off-duty-tag">{{ interest }}</span>
+        </div>
+      </section>
+
+      <!-- 06 CONTACT -->
+      <footer id="contact" class="editorial-panel relative scroll-mt-24 overflow-hidden rounded-3xl p-6 sm:p-8 md:p-12">
+        <span class="font-mono-ui mb-3 block text-xs uppercase tracking-widest text-[#ff007f]">// 06 — Get in Touch</span>
         <h2 class="font-display text-[clamp(4rem,14vw,10rem)] uppercase leading-[0.85] text-white">Let's <span class="outline-text">talk</span></h2>
         <p class="mt-6 max-w-md text-sm leading-relaxed text-gray-300">
           Open to job offers, internships, freelance collaborations, and interesting conversations about media, design, and medicine.
@@ -322,6 +365,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`
+const portraitImage = publicAsset('images/me-hero-cutout.png')
 const route = useRoute()
 const year = new Date().getFullYear()
 const filter = ref('All')
@@ -335,11 +379,12 @@ const sections = [
   { id: 'about', label: 'Who Am I' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Work' },
-  { id: 'contact', label: 'Contact' }
+  { id: 'experience', label: 'Jobs' },
+  { id: 'outside-work', label: 'Off-Duty' }
 ]
 
 const tickerWords = ['Front-end', 'UI / UX', 'Digital Health', 'WebXR', 'Editorial Design', 'Vue 3']
+const offDutyInterests = ['Editorial design', 'WebXR experiments', 'Digital health', 'Creative technology']
 
 const statement = [
   { t: 'I' }, { t: 'design' }, { t: 'and' }, { t: 'build' }, { t: 'interfaces' }, { t: 'that' }, { t: 'feel' },
@@ -597,8 +642,7 @@ onMounted(() => {
   if (route.hash) {
     const target = document.getElementById(route.hash.slice(1))
     if (target) {
-      const behavior = reduceMotion ? 'auto' : 'smooth'
-      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - 72, behavior })
+      window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - 72, behavior: 'auto' })
     }
   }
 
@@ -668,5 +712,158 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
   .ticker-track { animation: none; }
+}
+
+.main-page > div {
+  max-width: 80rem;
+}
+
+.main-page nav[aria-label="Sections"] > div {
+  max-width: 80rem;
+}
+
+.main-page nav[aria-label="Sections"] .welcome-back {
+  flex: none;
+  white-space: nowrap;
+}
+
+.main-page nav[aria-label="Sections"] .welcome-back span:first-child {
+  display: none;
+}
+
+.main-page nav[aria-label="Sections"] .welcome-back span:last-child {
+  display: inline;
+}
+
+.main-page nav[aria-label="Sections"] .welcome-back::before {
+  content: "← ";
+}
+
+.main-page #about {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.main-page #about > :not(.about-kicker):not(.notebook-layout):not(.who-star) {
+  display: none;
+}
+
+.notebook-layout {
+  position: relative;
+  overflow: visible;
+  border: 8px solid #f5efe9;
+  background: #f5efe9;
+  box-shadow: 12px 14px 0 rgba(0, 0, 0, .45);
+}
+
+.notebook-cover {
+  background-color: #8d8883;
+  background-image: radial-gradient(rgba(168, 50, 80, .48) 1.15px, transparent 1.35px);
+  background-position: 0 0;
+  background-size: 9px 9px;
+}
+
+.notebook-portrait {
+  filter: drop-shadow(0 8px 7px rgba(0, 0, 0, .24));
+}
+
+.notebook-copy {
+  padding-left: clamp(2.4rem, 5vw, 4.2rem);
+}
+
+.notebook-spiral {
+  position: absolute;
+  z-index: 20;
+  inset-block: 0;
+  left: 50%;
+  width: 2rem;
+  transform: translateX(-50%);
+  background:
+    repeating-radial-gradient(ellipse 9px 6px at center, transparent 0 3px, #141212 3.5px 5.5px, transparent 6px 12px) 0 0 / 100% 30px repeat-y,
+    linear-gradient(90deg, transparent 0 27%, #d2ccc3 28% 72%, transparent 73%);
+}
+
+.who-star {
+  position: absolute;
+  z-index: 30;
+  color: #fff;
+  font-size: clamp(4.5rem, 9vw, 8rem);
+  line-height: 1;
+  -webkit-text-stroke: 3px #090909;
+  paint-order: stroke fill;
+  filter: drop-shadow(2px 3px 0 #090909);
+}
+
+.who-star-left {
+  left: 0;
+  bottom: 1.5rem;
+  transform: rotate(-8deg);
+}
+
+.who-star-right {
+  right: 0;
+  top: 3.5rem;
+  transform: rotate(9deg);
+}
+
+.editorial-panel {
+  border: 1px solid rgba(247, 232, 220, .2);
+  background: #211b1d;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+}
+
+.off-duty-tag {
+  border: 1px solid rgba(226, 162, 185, .35);
+  border-radius: 999px;
+  background: rgba(168, 50, 80, .15);
+  padding: .55rem .9rem;
+  color: #f1cbd7;
+  font-size: .75rem;
+  letter-spacing: .04em;
+}
+
+@media (max-width: 639px) {
+  .main-page nav[aria-label="Sections"] > div {
+    align-items: flex-start;
+  }
+
+  .main-page nav[aria-label="Sections"] .main-nav-links {
+    width: 100%;
+    padding-bottom: .15rem;
+    scrollbar-width: none;
+  }
+
+  .main-page nav[aria-label="Sections"] .main-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .notebook-layout {
+    border-width: 5px;
+  }
+
+  .notebook-copy {
+    padding-left: 1.5rem;
+  }
+
+  .notebook-spiral {
+    display: none;
+  }
+
+  .who-star {
+    font-size: 4.5rem;
+  }
+
+  .who-star-left {
+    left: -1.15rem;
+    bottom: 1rem;
+  }
+
+  .who-star-right {
+    right: -1.1rem;
+    top: 3rem;
+  }
 }
 </style>

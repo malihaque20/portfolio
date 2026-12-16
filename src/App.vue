@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-[#121214] min-h-screen text-[#f2f2f7] overflow-x-hidden font-['Plus_Jakarta_Sans',sans-serif]">
+  <div class="min-h-screen overflow-x-hidden bg-[#151313] font-['Plus_Jakarta_Sans',sans-serif] text-[#f5efe9]">
     <router-view v-slot="{ Component }">
       <transition name="page-fade" mode="out-in">
         <component :is="Component" />
@@ -9,8 +9,8 @@
 </template>
 
 <style>
-html, body { background: #121214; scroll-behavior: smooth; }
-::selection { background: #ff007f; color: #fff; }
+html, body { background: #151313; scroll-behavior: smooth; }
+::selection { background: #a83250; color: #fff; }
 
 .font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.03em; }
 .font-script  { font-family: 'Alex Brush', cursive; }

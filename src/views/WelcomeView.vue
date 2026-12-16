@@ -1,95 +1,57 @@
 <template>
-  <div
-    class="grain relative flex min-h-screen min-h-[100svh] w-full flex-col overflow-hidden bg-[#121214] px-5 pt-5 pb-5 text-white md:px-10 md:pt-8 md:pb-7"
-    @mousemove="onMove"
-    @mouseleave="reset"
+  <main
+    class="welcome-page relative flex min-h-screen min-h-[100svh] flex-col overflow-hidden bg-[#151313] px-5 pb-5 pt-5 text-white sm:px-7 md:px-10 md:pb-7 md:pt-8"
+    :class="{ 'is-opening': isOpening }"
   >
-    <!-- Hairline-Raster: Magazin-Layout statt Glow-Orbs -->
-    <div class="pointer-events-none absolute inset-0 z-0 hidden md:block" aria-hidden="true">
-      <div class="absolute inset-y-0 left-1/4 w-px bg-white/[0.05]"></div>
-      <div class="absolute inset-y-0 left-1/2 w-px bg-white/[0.05]"></div>
-      <div class="absolute inset-y-0 left-3/4 w-px bg-white/[0.05]"></div>
-    </div>
-
-    <!-- NAV -->
-    <header class="rise relative z-50 flex items-center justify-between border-b border-white/10 pb-4" style="--d:0ms">
-      <span class="font-mono-ui hidden whitespace-nowrap text-[11px] uppercase tracking-[0.25em] text-gray-400 sm:block">
-        M.H <span class="text-[#ff007f]">/</span> Issue 06
-      </span>
-      <nav aria-label="Main" class="flex w-full justify-between whitespace-nowrap sm:w-auto sm:justify-start gap-5 text-[11px] font-bold uppercase tracking-widest text-gray-300 md:gap-9 md:text-xs">
-        <router-link v-for="l in links" :key="l.hash" :to="{ path: '/main', hash: l.hash }" class="nav-link">
-          {{ l.label }}
-        </router-link>
-      </nav>
+    <header class="relative z-20 grid grid-cols-3 items-center rounded-full bg-[#f7f4ef] px-4 py-2 text-[9px] font-extrabold uppercase tracking-[0.12em] text-black sm:px-5 sm:text-xs">
+      <span class="justify-self-start whitespace-nowrap">Maliha Haque</span>
+      <span class="justify-self-center tracking-[0.3em] sm:tracking-[0.55em]">Personal</span>
+      <span class="justify-self-end whitespace-nowrap">December 2026</span>
     </header>
 
-    <!-- STAGE -->
-    <main class="relative z-10 flex flex-1 flex-col items-center">
-      <!-- Script + Titel: ganz hinten, Portrait steht davor -->
-      <div class="relative z-10 mt-[7svh] w-full text-center md:mt-[5svh]" :style="{ transform: `translate3d(${-mx * 14}px, ${-my * 6}px, 0)` }">
-        <span
-          class="rise font-script block text-[2.6rem] leading-none text-[#ff007f] sm:text-6xl md:text-7xl"
-          style="--d:150ms; text-shadow: 0 0 28px rgba(255,0,127,.35)"
-        >Welcome to Maliha's</span>
-        <h1
-          class="rise font-display -mt-1 select-none whitespace-nowrap text-[23vw] leading-[0.82] text-white md:-mt-3 md:text-[21vw]"
-          style="--d:300ms"
-        >PORTFOLIO</h1>
-      </div>
+    <section class="relative flex flex-1 flex-col" aria-label="Portfolio welcome">
+      <h1 class="portfolio-title pointer-events-none relative z-10 mt-[9vh] select-none text-center font-display text-[21vw] leading-[0.78] text-[#fffdf9] sm:mt-[8vh] sm:text-[19vw] md:mt-[9vh] md:text-[24vw]">
+        PORTFOLIO
+      </h1>
 
-      <!-- Portrait (klickbar, folgt dem Cursor leicht) -->
       <button
         type="button"
-        class="rise group absolute inset-x-0 bottom-0 z-30 flex cursor-pointer justify-center"
-        style="--d:550ms"
-        aria-label="Open About me"
-        @click="goTo('#about')"
+        class="lotus-trigger absolute inset-x-0 bottom-[-1rem] z-20 flex h-[68%] cursor-pointer items-end justify-center sm:h-[76%] md:h-[82%]"
+        :class="{ 'is-opening': isOpening }"
+        aria-label="Open the portfolio"
+        :disabled="isOpening"
+        @click="openPortfolio"
       >
-        <span class="block" :style="{ transform: `translate3d(${mx * 18}px, ${my * 8}px, 0)`, transition: 'transform .35s cubic-bezier(.22,1,.36,1)' }">
-          <img
-            src="../assets/portrait1.png"
-            alt="Portrait of Maliha Haque"
-            class="mx-auto h-[62svh] w-auto max-w-[92vw] object-contain object-bottom drop-shadow-[0_20px_40px_rgba(0,0,0,.7)] transition-[filter,transform] duration-500 group-hover:scale-[1.03] md:h-[66svh]"
-          />
-        </span>
+        <img
+          :src="lotusImage"
+          alt=""
+          aria-hidden="true"
+          class="lotus-image h-full w-auto max-w-[105vw] object-contain object-bottom md:max-w-[50vw]"
+        />
       </button>
 
-      <!-- Linke Spalte: Positionierung in einem Satz -->
-      <p class="rise absolute bottom-[34svh] left-0 z-40 hidden max-w-[15rem] text-sm font-light leading-relaxed text-gray-300 md:block" style="--d:750ms">
-        Front-end, UI/UX and a growing obsession with <span class="text-white">digital health</span>.
+      <p class="absolute bottom-5 left-0 z-30 max-w-[12rem] text-[10px] font-bold uppercase leading-[1.55] tracking-[0.13em] text-white sm:bottom-7 sm:max-w-[15rem] sm:text-xs md:bottom-8 md:max-w-[17rem] md:text-sm">
+        Digital Media · UI/UX &amp; Front-End · Digital Health
       </p>
 
-      <!-- Rechte Spalte: Rollen -->
-      <ul class="rise font-mono-ui absolute bottom-[34svh] right-0 z-40 hidden text-right text-[11px] uppercase tracking-[0.2em] text-gray-400 md:block" style="--d:850ms">
-        <li>Front-end Development</li>
-        <li class="text-white">UI / UX Design</li>
-        <li>Digital Health</li>
-        <li>WebXR <span class="text-[#ff007f]">· exploring</span></li>
-      </ul>
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="rise relative z-50 grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-end gap-4 border-t border-white/10 pt-4 text-[11px]" style="--d:950ms">
-      <div class="font-mono-ui uppercase tracking-wider text-gray-400 hidden sm:block">
-        <span class="block">Berlin, Germany</span>
-        <span class="block">HTW Berlin // 6th Semester</span>
-      </div>
-
       <button
         type="button"
-        class="enter group inline-flex w-fit items-center gap-3 whitespace-nowrap rounded-full bg-[#ff007f] px-5 py-3 text-xs font-bold uppercase tracking-widest text-white"
-        @click="goTo('#about')"
+        class="open-prompt absolute bottom-[5.8rem] right-0 z-30 flex max-w-[10rem] flex-col items-end gap-1 text-right text-[10px] font-extrabold uppercase leading-[1.35] tracking-[0.12em] sm:bottom-[6.8rem] sm:max-w-[13rem] sm:text-xs md:bottom-[7.5rem] md:max-w-[16rem] md:text-sm"
+        :disabled="isOpening"
+        @click="openPortfolio"
       >
-        Enter portfolio
-        <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-[#ff007f] transition-transform duration-300 group-hover:rotate-45">↗</span>
+        <svg class="h-10 w-16 text-[#d66ab1] sm:h-12 sm:w-20" viewBox="0 0 96 54" fill="none" aria-hidden="true">
+          <path d="M92 48C82 18 42 13 14 25m0 0 16-18M14 25l23 5M48 23c-16 0-22 21-12 24 11 4 22-18 12-24Z" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Open the flower to find out about me</span>
       </button>
 
-      <div class="font-mono-ui flex justify-end gap-4 font-bold text-white">
-        <a href="https://linkedin.com/in/maliha-haque-dev" target="_blank" rel="noreferrer" class="nav-link py-2">LinkedIn</a>
-        <a href="mailto:malihahaque04@gmail.com" class="nav-link py-2">Mail</a>
-      </div>
-    </footer>
-  </div>
+      <nav class="absolute bottom-0 right-0 z-30 flex gap-5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#dba0c9] sm:text-xs" aria-label="Social links">
+        <a href="https://linkedin.com/in/maliha-haque-dev" target="_blank" rel="noreferrer" class="welcome-link py-1">LinkedIn</a>
+        <a href="mailto:malihahaque04@gmail.com" class="welcome-link py-1">Mail</a>
+      </nav>
+    </section>
+  </main>
 </template>
 
 <script setup>
@@ -97,41 +59,92 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const links = [
-  { label: 'Who Am I', hash: '#about' },
-  { label: 'Skills', hash: '#skills' },
-  { label: 'Projects', hash: '#projects' },
-  { label: 'Contact', hash: '#contact' }
-]
+const lotusImage = `${import.meta.env.BASE_URL}images/lotus-flower-cutout.png`
+const isOpening = ref(false)
 
-// Cursor-Parallax (−1…1), nur bei Maus
-const mx = ref(0)
-const my = ref(0)
-function onMove(e) {
-  mx.value = (e.clientX / window.innerWidth - 0.5) * 2
-  my.value = (e.clientY / window.innerHeight - 0.5) * 2
+function openPortfolio() {
+  if (isOpening.value) return
+  isOpening.value = true
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.setTimeout(() => router.push({ path: '/main', hash: '#about' }), reducedMotion ? 80 : 720)
 }
-function reset() { mx.value = 0; my.value = 0 }
-
-const goTo = (hash) => router.push({ path: '/main', hash })
 </script>
 
 <style scoped>
-@keyframes rise {
-  from { opacity: 0; transform: translateY(26px); filter: blur(8px); }
-  to   { opacity: 1; transform: none; filter: blur(0); }
+.welcome-page {
+  isolation: isolate;
 }
-.rise { animation: rise .9s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--d, 0ms); }
 
-.nav-link { position: relative; transition: color .2s; }
-.nav-link::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: #ff007f;
-  transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+.portfolio-title {
+  letter-spacing: 0.045em;
 }
-.nav-link:hover { color: #ff007f; }
-.nav-link:hover::after { transform: scaleX(1); }
 
-.enter { transition: transform .25s, box-shadow .25s; box-shadow: 0 6px 24px rgba(255, 0, 127, .25); }
-.enter:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255, 0, 127, .4); }
-button:focus-visible, a:focus-visible { outline: 2px solid #ff007f; outline-offset: 4px; border-radius: 6px; }
+.lotus-trigger {
+  transform-origin: bottom center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lotus-image {
+  transform-origin: bottom center;
+  transform: scaleY(1.12);
+  transition: filter 450ms ease, transform 450ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.lotus-trigger:hover .lotus-image,
+.lotus-trigger:focus-visible .lotus-image {
+  animation: flower-breeze 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px rgba(221, 100, 177, .3));
+}
+
+.welcome-page.is-opening .lotus-image {
+  animation: flower-open 720ms cubic-bezier(.2, .75, .3, 1) forwards;
+}
+
+.open-prompt {
+  transition: color .2s ease, transform .2s ease;
+}
+
+.open-prompt:hover {
+  color: #e7abd2;
+  transform: translateY(-2px);
+}
+
+.welcome-link {
+  transition: color .2s ease;
+}
+
+.welcome-link:hover {
+  color: white;
+}
+
+@keyframes flower-breeze {
+  0%, 100% { transform: scaleY(1.12) rotate(0) translateY(0); }
+  35% { transform: scaleY(1.12) rotate(1.7deg) translateY(-3px); }
+  70% { transform: scaleY(1.12) rotate(-1.2deg) translateY(-1px); }
+}
+
+@keyframes flower-open {
+  0% { opacity: 1; transform: scaleY(1.12) scale(1) translateY(0); }
+  32% { opacity: 1; transform: scaleY(1.12) scale(1.09) translateY(-1.5%); }
+  100% { opacity: 0; transform: scaleY(1.12) scale(.88) translateY(14%); }
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #e7abd2;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lotus-image,
+  .open-prompt,
+  .welcome-link {
+    transition-duration: .01ms;
+  }
+
+  .lotus-trigger:hover .lotus-image,
+  .lotus-trigger:focus-visible .lotus-image {
+    animation: none;
+  }
+}
 </style>
