@@ -91,29 +91,26 @@
 
       <!-- 01 ABOUT -->
       <section id="about" class="scroll-mt-24 space-y-10 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
-        <span class="who-star who-star-left" aria-hidden="true">★</span>
         <span class="who-star who-star-right" aria-hidden="true">★</span>
         <span class="about-kicker font-mono-ui block text-center text-xs uppercase tracking-[0.24em] text-[#e2a2b9]">// 01 — Who Am I</span>
 
-        <div class="notebook-layout mx-auto grid max-w-5xl md:grid-cols-2">
-          <div class="notebook-cover relative flex min-h-[26rem] flex-col overflow-hidden px-5 pt-5 sm:min-h-[34rem] sm:px-8 sm:pt-7 md:min-h-[34rem]">
-            <p class="relative z-10 font-serif text-[clamp(3.2rem,10vw,6.8rem)] leading-[.85] tracking-[.04em] text-[#a83250]">MALIHA</p>
+        <div class="notebook mx-auto grid max-w-5xl grid-cols-1 md:grid-cols-2">
+          <div class="nb-left relative">
             <img
-              :src="portraitImage"
-              alt="Portrait of Maliha Haque"
-              class="notebook-portrait absolute inset-x-0 bottom-0 mx-auto h-[76%] w-full object-contain object-bottom"
+              :src="publicAsset('images/notebook-left-page.png')"
+              alt="Notebook page with MALIHA title, portrait and spiral binding"
+              class="block h-auto w-full"
             />
-            <span class="font-mono-ui absolute bottom-3 left-4 z-10 text-[9px] uppercase tracking-[.2em] text-[#4c222d] sm:left-7">Berlin · 2026</span>
+            <span class="who-star who-star-left" aria-hidden="true">★</span>
           </div>
-          <div class="notebook-spiral" aria-hidden="true"></div>
-          <div class="notebook-copy relative z-10 flex min-h-[26rem] flex-col justify-center border-[5px] border-black bg-[#a83250] px-7 py-9 text-[#fff8f1] sm:min-h-[34rem] sm:px-10 sm:py-12 md:pl-14 md:pr-10">
-            <p class="font-serif text-base font-semibold leading-[1.55] sm:text-lg">
+          <div class="nb-right nb-box flex h-full flex-col justify-center border-[5px] border-black bg-[#a83857] px-[clamp(1rem,2vw,2.5rem)] py-[clamp(1rem,2vw,2.5rem)] font-serif text-[#fff8f1]">
+            <p class="text-[clamp(0.875rem,1.25vw,1.5rem)] font-semibold leading-[1.4]">
               I'm Maliha, an International Media and Computing student at HTW Berlin. I'm passionate about the intersection of tech, design and digital health — and turning thoughtful ideas into useful digital experiences.
             </p>
-            <p class="mt-7 font-serif text-sm font-bold italic leading-relaxed sm:text-base">
+            <p class="mt-[clamp(0.75rem,1.4vw,1.75rem)] text-[clamp(0.8rem,1.1vw,1.25rem)] font-bold italic leading-[1.4]">
               I combine technical thinking with creative problem-solving, exploring front-end development, UI/UX and emerging technologies.
             </p>
-            <div class="mt-8 space-y-3 border-t border-white/30 pt-5 text-right font-serif text-sm font-bold italic sm:text-base">
+            <div class="mt-[clamp(0.75rem,1.4vw,1.75rem)] space-y-[clamp(0.4rem,0.6vw,0.75rem)] border-t border-white/30 pt-[clamp(0.75rem,1vw,1.25rem)] text-right text-[clamp(0.8rem,1.1vw,1.25rem)] font-bold italic">
               <p><span class="not-italic">Based in:</span> Berlin, Germany</p>
               <p><span class="not-italic">Seeking:</span> Internship from April 2027</p>
             </div>
@@ -747,43 +744,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
   padding-right: 1rem;
 }
 
-.main-page #about > :not(.about-kicker):not(.notebook-layout):not(.who-star) {
+.main-page #about > :not(.about-kicker):not(.notebook):not(.who-star) {
   display: none;
-}
-
-.notebook-layout {
-  position: relative;
-  overflow: visible;
-  border: 8px solid #f5efe9;
-  background: #f5efe9;
-  box-shadow: 12px 14px 0 rgba(0, 0, 0, .45);
-}
-
-.notebook-cover {
-  background-color: #8d8883;
-  background-image: radial-gradient(rgba(168, 50, 80, .48) 1.15px, transparent 1.35px);
-  background-position: 0 0;
-  background-size: 9px 9px;
-}
-
-.notebook-portrait {
-  filter: drop-shadow(0 8px 7px rgba(0, 0, 0, .24));
-}
-
-.notebook-copy {
-  padding-left: clamp(2.4rem, 5vw, 4.2rem);
-}
-
-.notebook-spiral {
-  position: absolute;
-  z-index: 20;
-  inset-block: 0;
-  left: 50%;
-  width: 2rem;
-  transform: translateX(-50%);
-  background:
-    repeating-radial-gradient(ellipse 9px 6px at center, transparent 0 3px, #141212 3.5px 5.5px, transparent 6px 12px) 0 0 / 100% 30px repeat-y,
-    linear-gradient(90deg, transparent 0 27%, #d2ccc3 28% 72%, transparent 73%);
 }
 
 .who-star {
@@ -798,9 +760,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 }
 
 .who-star-left {
+  top: 79%;
   left: 0;
-  bottom: 1.5rem;
-  transform: rotate(-8deg);
+  transform: translate(-40%, -50%) rotate(-8deg);
 }
 
 .who-star-right {
@@ -840,25 +802,8 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
     display: none;
   }
 
-  .notebook-layout {
-    border-width: 5px;
-  }
-
-  .notebook-copy {
-    padding-left: 1.5rem;
-  }
-
-  .notebook-spiral {
-    display: none;
-  }
-
   .who-star {
     font-size: 4.5rem;
-  }
-
-  .who-star-left {
-    left: -1.15rem;
-    bottom: 1rem;
   }
 
   .who-star-right {
@@ -866,4 +811,5 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
     top: 3rem;
   }
 }
+
 </style>
