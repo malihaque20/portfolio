@@ -61,20 +61,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Portrait im Bogen -->
-          <div class="reveal-load relative md:col-span-5" style="--d:400ms">
-            <div class="arch mx-auto aspect-[3/4] w-full max-w-[22rem] md:max-w-none">
-              <img
-                src="../assets/portrait1.png"
-                alt="Portrait of Maliha Haque"
-                class="absolute inset-x-0 bottom-0 h-[94%] w-full object-contain object-bottom"
-              />
-              <span class="font-mono-ui absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/20 bg-black/40 px-3 py-1 text-[10px] uppercase tracking-widest text-white/80 backdrop-blur">
-                Maliha Haque
-              </span>
-            </div>
-          </div>
         </div>
       </header>
 
@@ -313,13 +299,22 @@
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// My Contributions</h4>
             <p class="text-sm text-gray-300">{{ activeProject.contributions }}</p>
           </div>
+          <div v-if="activeProject.focusAreas?.length" class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Areas Demonstrated</h4>
+            <div class="flex flex-wrap gap-2">
+              <span
+                v-for="area in activeProject.focusAreas" :key="area"
+                class="rounded-full border border-[#a78bda]/30 bg-[#a78bda]/10 px-3 py-1 text-xs text-[#cbb8ed]"
+              >{{ area }}</span>
+            </div>
+          </div>
           <div v-if="activeProject.stack" class="space-y-2 pt-2">
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Tech Stack &amp; Tools</h4>
             <p class="font-mono-ui rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-[#a78bda]">{{ activeProject.stack }}</p>
           </div>
           <div v-if="activeProject.pdfUrl" class="space-y-4 pt-4">
             <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// {{ activeProject.pdfTitle }}</h4>
-            <div class="h-[550px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/50 p-2">
+            <div class="h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/50 p-2">
               <object :data="activeProject.pdfUrl" type="application/pdf" class="h-full w-full rounded-xl">
                 <div class="flex h-full flex-col items-center justify-center p-6 text-center text-gray-400">
                   <p class="mb-2 text-xs">Your browser can't display this PDF inline.</p>
@@ -420,6 +415,31 @@ const TAGS = {
 const tagMeta = (tag) => TAGS[tag] || { label: tag, color: '#ff007f' }
 
 const projects = [
+  {
+    title: 'Personal Portfolio',
+    tag: 'Both',
+    year: '2026',
+    desc: 'A self-designed portfolio shaped from an original Canva concept into a responsive website through an AI-assisted development process.',
+    longDesc: 'I created the initial visual direction in Canva and developed it into this portfolio through iterative front-end work. I use GitHub Copilot in VS Code, Claude, and Gemini to explore implementation options, troubleshoot issues, and refine the site. The design direction and final decisions are mine; I review and test suggestions before using them.',
+    features: [
+      'Original Canva concept alongside the finished, live portfolio to show the design-to-implementation process.',
+      'Filterable project cards, detailed project views, and embedded project documents.',
+      'AI literacy: directing AI tools, evaluating their suggestions, and refining the results.',
+      'Technological literacy: building and troubleshooting a responsive frontend with Vue, Vite, and Tailwind CSS.'
+    ],
+    focusAreas: ['AI literacy', 'Technological literacy'],
+    contributions: 'I created the original design concept in Canva and made the visual and implementation decisions. I use AI tools as development support, then review and test the changes I adopt.',
+    stack: 'Vue 3 · Vite · Tailwind CSS · Canva · GitHub Copilot · Claude · Gemini',
+    previewImage: publicAsset('images/inspo.png'),
+    previewCaption: 'Initial portfolio design concept created in Canva',
+    images: [
+      { url: publicAsset('images/inspo.png'), caption: 'Initial visual direction created in Canva; the finished portfolio is the live site.' }
+    ],
+    links: [
+      { text: 'Live Portfolio', url: 'https://malihaque20.github.io/portfolio/' },
+      { text: 'GitHub Repository', url: 'https://github.com/malihaque20/portfolio' }
+    ]
+  },
   {
     title: 'ThesisManager',
     tag: 'Both',
