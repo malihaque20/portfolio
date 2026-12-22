@@ -11,6 +11,8 @@ const pileOverlap = 0.18
 const skillById = Object.fromEntries(skills.map((skill) => [skill.id, skill]))
 const deck = deckOrder.map((id) => skillById[id])
 const selected = ref(null)
+const viewMode = ref('hand')
+const originatingView = ref('hand')
 const originatingId = ref(null)
 const viewportWidth = ref(document.documentElement.clientWidth)
 const stageElement = ref(null)
@@ -77,6 +79,26 @@ function layout(state, index, selectedId, size) {
     translateX = distance * Math.sin(radians)
     translateY = distance * (1 - Math.cos(radians))
     rotation = angle
+  } else if (state === 'overview') {
+    scale = mobile ? 0.88 : 0.86
+    const overviewWidth = width * scale
+    const overviewHeight = height * scale
+
+    if (mobile) {
+      const gap = 12
+      const column = index % 2
+      const row = Math.floor(index / 2)
+      const centerX = size.width / 2 + (column === 0 ? -1 : 1) * (overviewWidth + gap) / 2
+      const centerY = size.height / 2 + (row === 0 ? -1 : 1) * (overviewHeight + gap) / 2
+      translateX = centerX - size.width / 2
+      translateY = centerY - size.height / 2
+    } else {
+      const gap = size.viewportWidth < 1024 ? 16 : 24
+      const rowWidth = overviewWidth * deck.length + gap * (deck.length - 1)
+      const firstCenterX = (size.width - rowWidth) / 2 + overviewWidth / 2
+      const centerX = firstCenterX + index * (overviewWidth + gap)
+      translateX = centerX - size.width / 2
+    }
   } else {
     const heightLimit = Math.min(size.viewportHeight * 0.78, 680)
     let selectedHeight = heightLimit
@@ -135,7 +157,12 @@ function layout(state, index, selectedId, size) {
 
 const cardLayouts = computed(() => deck.map((skill, index) => ({
   skill,
-  style: layout(selected.value === null ? 'hand' : 'open', index, selected.value, stageSize.value),
+  style: layout(
+    selected.value !== null ? 'open' : viewMode.value,
+    index,
+    selected.value,
+    stageSize.value,
+  ),
 })))
 
 function setCardButtonRef(id, element) {
@@ -160,7 +187,10 @@ function handleResize() {
 }
 
 async function selectCard(id) {
-  if (selected.value === null) originatingId.value = id
+  if (selected.value === null) {
+    originatingId.value = id
+    originatingView.value = viewMode.value
+  }
   selected.value = id
   await nextTick()
   cardButtons.get(id)?.focus({ preventScroll: true })
@@ -169,8 +199,22 @@ async function selectCard(id) {
 async function closeHand() {
   if (selected.value === null) return
   selected.value = null
+  viewMode.value = originatingView.value
   await nextTick()
   cardButtons.get(originatingId.value)?.focus({ preventScroll: true })
+}
+
+async function showOverview() {
+  selected.value = null
+  viewMode.value = 'overview'
+  await nextTick()
+  cardButtons.get(originatingId.value)?.focus({ preventScroll: true })
+}
+
+async function returnToHand() {
+  viewMode.value = 'hand'
+  await nextTick()
+  cardButtons.get(originatingId.value || deckOrder[0])?.focus({ preventScroll: true })
 }
 
 function moveSelection(direction) {
@@ -231,8 +275,30 @@ onUnmounted(() => {
 
     <div class="pointer-events-none absolute left-1/2 -top-10 z-[60] -translate-x-1/2 text-center">
       <h2 class="font-mono-ui block text-xs uppercase tracking-widest text-[#ff007f]">// 02 — Skills</h2>
-      <p v-if="selected === null" class="mt-1 font-serif text-sm italic text-red-700">Pick a Skillcard</p>
+      <p v-if="selected === null" class="mt-1 font-serif text-sm italic text-red-700">
+        {{ viewMode === 'hand' ? 'Pick a Skillcard' : 'All skill cards' }}
+      </p>
     </div>
+
+    <button
+      v-if="selected === null && viewMode === 'overview'"
+      type="button"
+      class="absolute left-1/2 top-6 z-[70] -translate-x-1/2 rounded border border-white/30 bg-[#151515]/90 px-3 py-1.5 font-mono-ui text-[10px] uppercase tracking-wider text-white transition-colors hover:border-[#ff007f] hover:text-[#ff007f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff007f]"
+      aria-label="Return to the hand"
+      @click="returnToHand"
+    >
+      Back to the hand
+    </button>
+
+    <button
+      v-if="selected !== null && viewMode === 'hand'"
+      type="button"
+      class="absolute left-4 top-12 z-[120] hidden rounded border border-white/30 bg-[#151515]/90 px-3 py-1.5 font-mono-ui text-[10px] uppercase tracking-wider text-white transition-colors hover:border-[#ff007f] hover:text-[#ff007f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff007f] md:block"
+      aria-label="Show all skill cards"
+      @click="showOverview"
+    >
+      See all cards
+    </button>
 
     <button
       v-for="(entry, index) in cardLayouts"
@@ -257,7 +323,7 @@ onUnmounted(() => {
       class="absolute left-4 top-4 z-[120] font-mono-ui text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:text-[#ff007f] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff007f] md:text-xs"
       @click="closeHand"
     >
-      <span aria-hidden="true">&larr; </span>Back to the hand
+      <span aria-hidden="true">&larr; </span>{{ viewMode === 'overview' ? 'Back to all cards' : 'Back to the hand' }}
     </button>
 
     <div
@@ -271,6 +337,15 @@ onUnmounted(() => {
         @click="moveSelection(-1)"
       >
         <span aria-hidden="true">&larr; </span>Prev
+      </button>
+      <button
+        v-if="viewMode === 'hand'"
+        type="button"
+        class="rounded-full border border-white/40 bg-[#151515]/90 px-3 py-2 font-mono-ui text-[10px] uppercase tracking-wider focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff007f]"
+        aria-label="Show all skill cards"
+        @click="showOverview"
+      >
+        All cards
       </button>
       <button
         type="button"
