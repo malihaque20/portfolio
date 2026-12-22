@@ -82,58 +82,7 @@
       <!-- 02 SKILLS -->
       <SkillsPage />
 
-      <!-- 03 PROJECTS -->
-      <section id="projects" class="editorial-panel scroll-mt-24 space-y-8 rounded-3xl p-6 sm:p-8 md:p-12">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span class="font-mono-ui mb-2 block text-xs uppercase tracking-widest text-[#ff007f]">// 03 — Selected Work</span>
-            <h2 class="font-display text-4xl uppercase text-white md:text-5xl">Projects</h2>
-          </div>
-          <div class="font-mono-ui flex flex-wrap gap-2 text-[11px]" role="group" aria-label="Filter projects">
-            <button
-              v-for="c in categories" :key="c.key" type="button" @click="filter = c.key"
-              class="rounded-full border px-3.5 py-2 transition-colors"
-              :class="filter === c.key ? 'border-[#ff007f] bg-[#ff007f] text-white' : 'border-white/10 text-gray-300 hover:text-white'"
-              :aria-pressed="filter === c.key"
-            >{{ c.label }}</button>
-          </div>
-        </div>
-
-        <div class="grid gap-4 md:grid-cols-6">
-          <article
-            v-for="(project, i) in filteredProjects" :key="project.title"
-            v-reveal
-            role="button" tabindex="0"
-            :aria-label="`Open project ${project.title}`"
-            class="reveal group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-colors hover:border-[#ff007f]/50 md:col-span-2"
-            :class="i === 0 ? 'md:col-span-6! md:grid md:grid-cols-2' : ''"
-            @click="openProject(project)"
-            @keydown.enter.prevent="openProject(project)"
-            @keydown.space.prevent="openProject(project)"
-          >
-            <div v-if="cover(project)" class="aspect-video overflow-hidden bg-black/50" :class="i === 0 ? 'md:aspect-auto md:min-h-[20rem]' : ''">
-              <img
-                :src="cover(project)" :alt="project.previewCaption || project.title" loading="lazy"
-                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-              />
-            </div>
-            <div class="flex flex-col p-5 md:p-6" :class="i === 0 ? 'md:p-10 md:justify-center' : ''">
-              <div class="mb-3 flex items-center justify-between">
-                <p class="font-mono-ui text-[11px] uppercase" :style="{ color: tagMeta(project.tag).color }">
-                  {{ tagMeta(project.tag).label }} · {{ project.year }}
-                </p>
-                <span class="text-xs text-gray-500 transition-colors group-hover:text-[#ff007f]"><span :class="i === 0 ? '' : 'sr-only'">View details </span>↗</span>
-              </div>
-              <h3
-                class="font-display mb-3 uppercase leading-[0.95] text-white transition-colors group-hover:text-[#ff007f]"
-                :class="i === 0 ? 'text-5xl md:text-7xl' : 'text-3xl md:text-4xl'"
-              >{{ project.title }}</h3>
-              <p class="mb-4 text-sm leading-relaxed text-gray-300">{{ project.desc }}</p>
-              <p class="font-mono-ui mt-auto text-[11px] leading-relaxed text-gray-500">{{ project.stack }}</p>
-            </div>
-          </article>
-        </div>
-      </section>
+      <Projects />
 
       <!-- 04 EXPERIENCE -->
       <section id="experience" class="editorial-panel scroll-mt-24 rounded-3xl p-6 sm:p-8 md:p-12">
@@ -191,105 +140,19 @@
       </footer>
     </div>
 
-    <!-- PROJECT MODAL -->
-    <div
-      ref="dialog"
-      v-if="activeProject" @click.self="closeProject"
-      class="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md md:p-6"
-      role="dialog" aria-modal="true" :aria-label="activeProject.title"
-    >
-      <div class="relative my-auto w-full max-w-3xl space-y-8 rounded-3xl border border-white/20 bg-[#222225] p-6 shadow-2xl md:p-10">
-        <button
-          ref="closeBtn" type="button" @click="closeProject"
-          class="flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-400 transition-colors hover:text-white"
-        ><span aria-hidden="true">←</span> Back to projects</button>
-
-        <div>
-          <span class="font-mono-ui text-xs uppercase tracking-widest" :style="{ color: tagMeta(activeProject.tag).color }">{{ tagMeta(activeProject.tag).label }} · {{ activeProject.year }}</span>
-          <h3 class="font-display mt-1 text-5xl uppercase text-white md:text-6xl">{{ activeProject.title }}</h3>
-        </div>
-
-        <div class="space-y-6">
-          <div class="space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Overview &amp; Impact</h4>
-            <p class="text-sm leading-relaxed text-gray-200 md:text-base">{{ activeProject.longDesc }}</p>
-          </div>
-          <div v-if="activeProject.features?.length" class="space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Key Features</h4>
-            <ul class="list-inside list-disc space-y-1 text-sm text-gray-300">
-              <li v-for="feature in activeProject.features" :key="feature">{{ feature }}</li>
-            </ul>
-          </div>
-          <div v-if="activeProject.contributions" class="space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// My Contributions</h4>
-            <p class="text-sm text-gray-300">{{ activeProject.contributions }}</p>
-          </div>
-          <div v-if="activeProject.focusAreas?.length" class="space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Areas Demonstrated</h4>
-            <div class="flex flex-wrap gap-2">
-              <span
-                v-for="area in activeProject.focusAreas" :key="area"
-                class="rounded-full border border-[#a78bda]/30 bg-[#a78bda]/10 px-3 py-1 text-xs text-[#cbb8ed]"
-              >{{ area }}</span>
-            </div>
-          </div>
-          <div v-if="activeProject.stack" class="space-y-2 pt-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Tech Stack &amp; Tools</h4>
-            <p class="font-mono-ui rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-[#a78bda]">{{ activeProject.stack }}</p>
-          </div>
-          <div v-if="activeProject.pdfUrl" class="space-y-4 pt-4">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// {{ activeProject.pdfTitle }}</h4>
-            <div class="h-[420px] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/50 p-2">
-              <object :data="activeProject.pdfUrl" type="application/pdf" class="h-full w-full rounded-xl">
-                <div class="flex h-full flex-col items-center justify-center p-6 text-center text-gray-400">
-                  <p class="mb-2 text-xs">Your browser can't display this PDF inline.</p>
-                  <a :href="activeProject.pdfUrl" target="_blank" rel="noreferrer" class="text-xs font-bold text-[#ff007f] underline">Download the PDF instead</a>
-                </div>
-              </object>
-            </div>
-          </div>
-          <div v-if="activeProject.images?.length" class="space-y-6 pt-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Screenshots &amp; Impressions</h4>
-            <figure v-for="image in activeProject.images" :key="image.url || image.caption" class="space-y-2 rounded-2xl border border-white/10 bg-black/30 p-4">
-              <div v-if="image.url" class="flex w-full items-center justify-center overflow-hidden rounded-xl bg-black/50 p-2">
-                <img :src="image.url" :alt="image.caption" loading="lazy" class="max-h-[400px] w-full rounded-lg object-contain shadow-lg" />
-              </div>
-              <figcaption class="font-mono-ui pt-1 text-center text-xs text-[#ff007f]">{{ image.caption }}</figcaption>
-            </figure>
-          </div>
-          <div v-if="activeProject.links?.length" class="space-y-2 pt-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">// Project Links</h4>
-            <div class="flex flex-wrap gap-3">
-              <a
-                v-for="link in activeProject.links" :key="link.text" :href="link.url" target="_blank" rel="noreferrer"
-                class="font-mono-ui rounded-xl border border-[#ff007f]/30 bg-[#ff007f]/20 px-3.5 py-2 text-xs text-[#ff007f] transition-colors hover:bg-[#ff007f]/30"
-              >{{ link.text }} ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between border-t border-white/10 pt-6">
-          <span class="text-xs text-gray-500">Maliha Haque Portfolio</span>
-          <button type="button" @click="closeProject" class="rounded-xl bg-[#ff007f] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#ff007f]/80">Close</button>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import SkillsPage from './SkillsPage.vue'
+import Projects from './Projects.vue'
 
 const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`
 const portraitImage = publicAsset('images/me-hero-cutout.png')
 const route = useRoute()
 const year = new Date().getFullYear()
-const filter = ref('All')
-const activeProject = ref(null)
-const closeBtn = ref(null)
-const dialog = ref(null)
 const activeSection = ref('')
 
 /* ---------- Inhalte ---------- */
@@ -318,168 +181,6 @@ const facts = [
   { k: 'Open to', v: 'Jobs, internships & freelance', wide: true }
 ]
 
-const categories = [
-  { key: 'All', label: 'All' },
-  { key: 'Both', label: 'Code + Design' },
-  { key: 'Code', label: 'Code' },
-  { key: 'Media', label: 'Media' },
-  { key: 'UX', label: 'UX / HCI' }
-]
-const TAGS = {
-  Both: { label: 'Code + Design', color: '#ff007f' },
-  Media: { label: 'Media', color: '#ff007f' },
-  Code: { label: 'Code', color: '#a78bda' },
-  UX: { label: 'UX / HCI', color: '#6f95ff' }
-}
-const tagMeta = (tag) => TAGS[tag] || { label: tag, color: '#ff007f' }
-
-const projects = [
-  {
-    title: 'Personal Portfolio',
-    tag: 'Both',
-    year: '2026',
-    desc: 'A self-designed portfolio shaped from an original Canva concept into a responsive website through an AI-assisted development process.',
-    longDesc: 'I created the initial visual direction in Canva and developed it into this portfolio through iterative front-end work. I use GitHub Copilot in VS Code, Claude, and Gemini to explore implementation options, troubleshoot issues, and refine the site. The design direction and final decisions are mine; I review and test suggestions before using them.',
-    features: [
-      'Original Canva concept alongside the finished, live portfolio to show the design-to-implementation process.',
-      'Filterable project cards, detailed project views, and embedded project documents.',
-      'AI literacy: directing AI tools, evaluating their suggestions, and refining the results.',
-      'Technological literacy: building and troubleshooting a responsive frontend with Vue, Vite, and Tailwind CSS.'
-    ],
-    focusAreas: ['AI literacy', 'Technological literacy'],
-    contributions: 'I created the original design concept in Canva and made the visual and implementation decisions. I use AI tools as development support, then review and test the changes I adopt.',
-    stack: 'Vue 3 · Vite · Tailwind CSS · Canva · GitHub Copilot · Claude · Gemini',
-    previewImage: publicAsset('images/inspo-whoami.png'),
-    previewCaption: 'Initial portfolio design concept created in Canva',
-    images: [
-      { url: publicAsset('images/inspo-whoami.png'), caption: 'Initial visual direction created in Canva; the finished portfolio is the live site.' }
-    ],
-    links: [
-      { text: 'Live Portfolio', url: 'https://malihaque20.github.io/portfolio/' },
-      { text: 'GitHub Repository', url: 'https://github.com/malihaque20/portfolio' }
-    ]
-  },
-  {
-    title: 'ThesisManager',
-    tag: 'Both',
-    year: '2026',
-    desc: 'Digital thesis management platform for HTW Berlin that connects students, supervisors, and administration in one workflow.',
-    longDesc: 'Developed as a group project for HTW Berlin, ThesisManager is a digital thesis workflow system connecting students, supervisors, the examination board, and administration in one platform. It replaces fragmented communication and manual coordination with a role-based web application for applications, validation, guidance, and colloquium administration.',
-    features: [
-      'Single Sign-On (SSO) & Smart Routing: automatic login via the HTW account and role-specific dashboard routing.',
-      'Role-specific dashboards for students, supervisors, and administration to manage requests and status updates more clearly.',
-      'Automated email notifications for important changes, approvals, and deadlines.',
-      'Dynamic PDF generation for forms and colloquium protocols based on live project data.',
-      'Excel export support for administrative processing and local archiving.'
-    ],
-    contributions: 'ThesisManager was a group project. My responsibilities included logo design and front-end development for the welcome screen, login, and application form. I also managed the repository and contributed to the project documentation and presentation.',
-    stack: 'Vue 3 · Vue Router · Tailwind CSS · PocketBase · OIDC / OAuth2 · Docker · CI/CD (HTW Server)',
-    images: [
-      { url: publicAsset('images/b5-logo.jpg'), caption: 'Official Project Logo & Branding' },
-      { url: publicAsset('images/welcome-screen.png'), caption: 'Welcome Screen & Landing View' },
-      { url: publicAsset('images/login-screen.png'), caption: 'Secure Authentication & SSO' },
-      { url: publicAsset('images/student-view-before.png'), caption: 'Student Dashboard (Initial State)' },
-      { url: publicAsset('images/student-view-after.png'), caption: 'Student Dashboard (Application Submitted)' },
-      { url: publicAsset('images/pdf-ansicht.png'), caption: 'Dynamic PDF Generator View' },
-      { url: publicAsset('images/sachbearbeiter-view.png'), caption: 'Administration / Management Dashboard' }
-    ],
-    pdfUrl: publicAsset('docs/b5-showtime.pdf'),
-    pdfTitle: 'Official Presentation & Documentation (PDF)',
-    links: [
-      { text: 'IMI Showtime Project Page', url: 'https://showtime.f4.htw-berlin.de/ss26/bachelor/b5-digitalisierung-abschlussarbeitsmanagement/' },
-      { text: 'GitLab Repository & Docs', url: 'https://gitlab.rz.htw-berlin.de/s0594623/b5' }
-    ]
-  },
-  {
-    title: 'Chromatic Bodies',
-    tag: 'Media',
-    year: 'Dec 2025 – Feb 2026',
-    desc: 'A self-conceived fashion editorial magazine developed for an HTW Berlin elective, using color to shape a visual story about the body.',
-    longDesc: 'Created for an AWE course at HTW Berlin in the 2025/26 winter semester, Chromatic Bodies is a self-conceived fashion and lifestyle editorial inspired by contemporary fashion magazines. Its visual narrative moves from closeness to warmth, distance, and finally essence, using color and image treatment to explore the body.',
-    features: [
-      'RED — Presence: closeness, pulse, physicality, and intensity.',
-      'WARMTH — In Light: a transition into openness, skin, and warmth.',
-      'BLUE — Distance: retreat, coolness, and observation.',
-      'MONOCHROME — Form: reducing imagery to structure and silhouette, leaving the body as an abstract form.',
-      'The four chapters create a progression from closeness to warmth, distance, and essence.'
-    ],
-    contributions: 'I developed the concept and visual storytelling, edited and retouched royalty-free imagery, created symbolic vector graphics such as hands and the Red String motif, and designed the final magazine layout.',
-    stack: 'Affinity Photo · Affinity Designer · Affinity Publisher',
-    previewImage: publicAsset('images/magazine-cover.png'),
-    previewCaption: 'Chromatic Bodies magazine cover',
-    pdfUrl: publicAsset('docs/magazin-chromatic-bodies.pdf'),
-    pdfTitle: 'Complete Magazine / Editorial Booklet (PDF)',
-    images: [
-      { url: publicAsset('images/pixel-original.jpg'), caption: 'The unedited picture before using Affinity Photo' },
-      { url: publicAsset('images/pixel-final.jpg'), caption: 'The final edited picture using Affinity Photo' },
-      { url: publicAsset('images/screenshot-vektor-body.png'), caption: 'Making of the vector graphic "body", used in the cover' },
-      { url: publicAsset('images/screenshot-vektor-hands.png'), caption: 'Making of the vector graphic "hands", used in blue' },
-      { url: publicAsset('images/screenshot-vektor-red-string.png'), caption: 'Making of the vector graphic "red string", used in blue' }
-    ],
-    links: [
-      { text: 'View project on LinkedIn', url: 'https://www.linkedin.com/in/maliha-haque-dev/details/projects/edit/forms/572752251/' }
-    ]
-  },
-  {
-    title: 'Buddoo',
-    tag: 'Code',
-    year: '2025',
-    desc: 'A personal progress tracker combining flexible notes, daily tasks, focus sessions, and academic planning in one private workspace.',
-    longDesc: 'The name Buddoo combines “Bud,” a symbol of growth and new beginnings, with “To-do,” representing structure and action. The idea is that every completed task helps something grow. Buddoo brings notes, task planning, progress tracking, focus tools, and an academic calendar together to support learning, personal development, and everyday organization.',
-    features: [
-      'Minimalist notes with bold and italic formatting, adjustable font and notepad size, category tags, and category filtering.',
-      'Save notes locally and download them as PDFs.',
-      'Daily to-do lists organized into morning, afternoon, and evening, with completed and pending tasks tracked.',
-      'Pomodoro timer with focus and break cycles and customizable work intervals.',
-      'Visual calendar for planning deadlines and tracking assignments.',
-      'A distraction-free, mobile-friendly workflow with data stored on the device using localStorage.'
-    ],
-    contributions: 'Buddoo was a group project. I mainly contributed to the design and overall structure, with a primary focus on the homepage and responsibility for the notes section.',
-    stack: 'HTML · JavaScript · CSS3 · Flexbox & Grid · Responsive Design · localStorage · JSON',
-    images: [
-      { url: publicAsset('images/b-home-screen.jpeg'), caption: 'Home page after login: overview and access to the main features' },
-      { url: publicAsset('images/b-login.jpeg'), caption: 'Login interface where users enter their credentials' },
-      { url: publicAsset('images/b-nav-main.jpeg'), caption: 'Main navigation bar for moving between sections' },
-      { url: publicAsset('images/b-nav-small.jpeg'), caption: 'Responsive navigation bar (small screen)' },
-      { url: publicAsset('images/b-notes.jpeg'), caption: 'Notes section: categories, text styles (bold / italic / larger font) and PDF export' },
-      { url: publicAsset('images/b-pomodoro.jpeg'), caption: 'Pomodoro timer to support time management and focus during study sessions' },
-      { url: publicAsset('images/b-events.jpeg'), caption: 'Events and calendar section for appointments and assignments' }
-    ],
-    pdfUrl: '',
-    pdfTitle: '',
-    links: [
-      { text: 'Full Project Documentation', url: publicAsset('docs/buddoo-project-doc.pdf') },
-      { text: 'GitHub Repository', url: 'https://github.com/Sophy408/BuddooWebApplication' }
-    ]
-  },
-  {
-    title: 'UX & HAX Evaluation: 115-KI-Chatbot Berlin',
-    tag: 'UX',
-    year: '2026',
-    desc: 'Evaluation of Berlin’s public service AI chatbot against the 18 Microsoft HAX guidelines, paired with concrete UX redesign sketches.',
-    longDesc: 'Conducted as a group project in Human-AI Interaction at HTW Berlin, this evaluation examines the 115-KI-Chatbot across all 18 Microsoft HAX guidelines and interaction phases. The goal was to assess reliability, transparency, error handling, and civic usability in a public-sector context and propose practical interface and prompt-level improvements.',
-    features: [
-      'Systematic audit across all 18 Microsoft HAX guidelines (Initially, During Interaction, When Wrong, Over Time) with ratings and concrete test dialogues.',
-      'Identification of reactive vs. proactive behavior: strong session context retention and data minimization, but hidden entry points and unclear upfront capabilities.',
-      'Redesign sketches for entry visibility, topic tiles, progressive disclosure, disambiguation quick-replies, and clearer scope/version transparency.',
-      'Cross-group comparison and synthesis of recurring UX patterns across public administration chatbots.'
-    ],
-    contributions: 'Group project at HTW Berlin. I analyzed guidelines G1 (Make clear what the system can do), G7 (Support efficient invocation), and G12 (Remember recent interactions) with test cases, rationales, and HAX pattern proposals, and contributed to the presentation and overall synthesis.',
-    stack: 'Microsoft HAX Guidelines · UX Evaluation · Interaction Design · Wireframe / UI Sketches',
-    images: [
-      // These captions are retained, but their corresponding source images are not present in public/images.
-      { url: null, caption: 'Core Diagnosis: Reactive vs. Proactive Behavior' },
-      { url: null, caption: 'Entry Point & Capability Clarity (G1 & G7)' },
-      { url: null, caption: 'Session Context Retention Example (G12)' },
-      { url: null, caption: 'Proposed Solution: Start Widget & Topic Tiles' },
-      { url: null, caption: 'Proposed Solution: Disambiguation & Progressive Disclosure' }
-    ],
-    pdfUrl: publicAsset('docs/115-berlin-b-presentation.pdf'),
-    pdfTitle: 'Presentation Summary (PDF)',
-    links: []
-  }
-]
-
 const experience = [
   {
     period: '05/2026 — Present',
@@ -500,23 +201,6 @@ const experience = [
     desc: 'Customer advice and checkout; ran the store independently during shifts.'
   }
 ]
-
-/* ---------- Projekte ---------- */
-const filteredProjects = computed(() =>
-  filter.value === 'All' ? projects : projects.filter((p) => p.tag === filter.value)
-)
-const cover = (p) => p.previewImage || p.images?.[0]?.url
-
-let lastFocus = null
-function openProject(project) {
-  lastFocus = document.activeElement
-  activeProject.value = project
-  nextTick(() => closeBtn.value?.focus())
-}
-function closeProject() {
-  activeProject.value = null
-  nextTick(() => lastFocus?.focus?.())
-}
 
 /* ---------- Scroll-Effekte ---------- */
 const stmt = ref(null)
@@ -549,29 +233,7 @@ const vReveal = {
 }
 
 let sectionIO = null
-function onKeydown(e) {
-  if (e.key === 'Escape' && activeProject.value) {
-    closeProject()
-    return
-  }
-  if (e.key !== 'Tab' || !activeProject.value) return
-
-  const focusable = dialog.value?.querySelectorAll('a[href], button:not([disabled])')
-  if (!focusable?.length) return
-  const first = focusable[0]
-  const last = focusable[focusable.length - 1]
-
-  if (e.shiftKey && document.activeElement === first) {
-    e.preventDefault()
-    last.focus()
-  } else if (!e.shiftKey && document.activeElement === last) {
-    e.preventDefault()
-    first.focus()
-  }
-}
-
 onMounted(() => {
-  window.addEventListener('keydown', onKeydown)
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll)
   updateStatement()
@@ -594,16 +256,11 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  window.removeEventListener('keydown', onKeydown)
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('resize', onScroll)
   revealIO?.disconnect()
   sectionIO?.disconnect()
   document.body.style.overflow = ''
-})
-
-watch(activeProject, (project) => {
-  document.body.style.overflow = project ? 'hidden' : ''
 })
 </script>
 

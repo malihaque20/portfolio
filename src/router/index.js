@@ -12,6 +12,7 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, saved) {
     if (saved) return saved
+    if (to.path === from.path && to.hash === from.hash) return false
     if (to.hash) {
       if (to.path !== from.path) return false
       const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
