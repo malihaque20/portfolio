@@ -22,60 +22,8 @@
 
     <div class="mx-auto max-w-6xl space-y-6 px-4 pt-20 pb-16 md:px-8 md:pt-24">
 
-      <!-- COVER / HERO -->
-      <header v-if="route.hash !== '#about'" class="relative overflow-hidden rounded-3xl border border-white/10 bg-[#1b1b1e]">
-        <!-- Chromatic Bodies Nod: Rot → Wärme → Blau → Mono -->
-        <div class="flex h-1.5 w-full" aria-hidden="true">
-          <span class="flex-1 bg-[#e5173f]"></span><span class="flex-1 bg-[#ff9d6c]"></span>
-          <span class="flex-1 bg-[#4f7cff]"></span><span class="flex-1 bg-[#f2f2f7]"></span>
-        </div>
 
-        <div class="grid gap-8 p-6 sm:p-8 md:grid-cols-12 md:gap-6 md:p-12">
-          <div class="relative z-10 flex flex-col justify-between md:col-span-7">
-            <div class="reveal-load" style="--d:0ms">
-              <span class="font-mono-ui text-[11px] uppercase tracking-[0.25em] text-gray-400">
-                Portfolio <span class="text-[#ff007f]">/</span> 2026 <span class="text-[#ff007f]">/</span> Berlin
-              </span>
-            </div>
-
-            <div class="my-8 md:my-10">
-              <span class="reveal-load font-script block text-5xl leading-none text-[#ff007f] sm:text-6xl md:text-7xl" style="--d:120ms">
-                hello, I'm
-              </span>
-              <h1 class="font-display mt-1 text-[clamp(6rem,21vw,12.5rem)] leading-[0.8] text-white md:text-[clamp(6rem,12.5vw,11rem)]">
-                <span class="reveal-load block" style="--d:220ms">Maliha</span>
-                <span class="reveal-load block outline-text" style="--d:340ms">Haque</span>
-              </h1>
-            </div>
-
-            <div class="reveal-load" style="--d:480ms">
-              <p class="max-w-md text-sm leading-relaxed text-gray-300 md:text-base">
-                International Media and Computing student focused on front-end development, intuitive UI/UX design, and digital health.
-              </p>
-              <p class="font-mono-ui mt-4 text-[11px] uppercase tracking-widest text-gray-500">
-                IMC · HTW Berlin · 6th Semester
-              </p>
-              <div class="mt-6 flex flex-wrap gap-3">
-                <a href="#projects" class="pill pill-primary">See my work <span class="pill-dot">↓</span></a>
-                <a href="#contact" class="pill pill-ghost">Get in touch</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <!-- TICKER -->
-      <div v-if="route.hash !== '#about'" class="relative -mx-4 overflow-hidden py-3 md:-mx-8" aria-hidden="true">
-        <div class="ticker -rotate-1 bg-[#ff007f] py-2.5 text-black">
-          <div class="ticker-track font-display flex w-max whitespace-nowrap text-2xl md:text-3xl">
-            <span v-for="n in 2" :key="n" class="flex">
-              <span v-for="w in tickerWords" :key="w + n" class="px-5">{{ w }} <span class="px-3">✦</span></span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 01 ABOUT -->
+      <!--HERO/ 01 ABOUT -->
       <section id="about" class="scroll-mt-24 space-y-10 rounded-3xl border border-white/10 bg-[#1b1b1e] p-6 sm:p-8 md:p-12">
         <span class="who-star who-star-right" aria-hidden="true">★</span>
         <span class="about-kicker font-mono-ui block text-center text-xs uppercase tracking-[0.24em] text-[#e2a2b9]">// 01 — Who Am I</span>
@@ -132,30 +80,7 @@
       </section>
 
       <!-- 02 SKILLS -->
-      <section id="skills" class="editorial-panel scroll-mt-24 rounded-3xl p-6 sm:p-8 md:p-12">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span class="font-mono-ui mb-2 block text-xs uppercase tracking-widest text-[#ff007f]">// 02 — Core Stack</span>
-            <h2 class="font-display text-4xl uppercase text-white md:text-5xl">Tech &amp; Tools</h2>
-          </div>
-          <p class="max-w-xs text-sm text-gray-400">From code to layout: what I build with, and what I'm learning right now.</p>
-        </div>
-
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div
-            v-for="g in skillGroups" :key="g.title" v-reveal
-            class="reveal rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-            :style="{ borderTopColor: g.color, borderTopWidth: '2px' }"
-          >
-            <h3 class="font-mono-ui mb-4 flex items-center gap-2 text-[11px] uppercase tracking-widest text-gray-300">
-              <span class="h-2 w-2 rounded-full" :style="{ background: g.color }"></span>{{ g.title }}
-            </h3>
-            <ul class="flex flex-wrap gap-1.5 text-xs">
-              <li v-for="s in g.items" :key="s" class="chip rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-white">{{ s }}</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <SkillsPage />
 
       <!-- 03 PROJECTS -->
       <section id="projects" class="editorial-panel scroll-mt-24 space-y-8 rounded-3xl p-6 sm:p-8 md:p-12">
@@ -355,6 +280,7 @@
 <script setup>
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import SkillsPage from './SkillsPage.vue'
 
 const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`
 const portraitImage = publicAsset('images/me-hero-cutout.png')
@@ -392,13 +318,6 @@ const facts = [
   { k: 'Open to', v: 'Jobs, internships & freelance', wide: true }
 ]
 
-const skillGroups = [
-  { title: 'Build', color: '#e5173f', items: ['Vue.js', 'Tailwind CSS', 'HTML & CSS', 'Git'] },
-  { title: 'Design & Office', color: '#ff9d6c', items: ['Affinity Suite', 'Canva', 'Microsoft Office'] },
-  { title: 'Also familiar with', color: '#4f7cff', items: ['Java', 'JavaScript', 'SQL', 'Python', 'PocketBase'] },
-  { title: 'Exploring now', color: '#f2f2f7', items: ['WebXR', 'Medical data viz (Python)'] }
-]
-
 const categories = [
   { key: 'All', label: 'All' },
   { key: 'Both', label: 'Code + Design' },
@@ -430,10 +349,10 @@ const projects = [
     focusAreas: ['AI literacy', 'Technological literacy'],
     contributions: 'I created the original design concept in Canva and made the visual and implementation decisions. I use AI tools as development support, then review and test the changes I adopt.',
     stack: 'Vue 3 · Vite · Tailwind CSS · Canva · GitHub Copilot · Claude · Gemini',
-    previewImage: publicAsset('images/inspo.png'),
+    previewImage: publicAsset('images/inspo-whoami.png'),
     previewCaption: 'Initial portfolio design concept created in Canva',
     images: [
-      { url: publicAsset('images/inspo.png'), caption: 'Initial visual direction created in Canva; the finished portfolio is the live site.' }
+      { url: publicAsset('images/inspo-whoami.png'), caption: 'Initial visual direction created in Canva; the finished portfolio is the live site.' }
     ],
     links: [
       { text: 'Live Portfolio', url: 'https://malihaque20.github.io/portfolio/' },
